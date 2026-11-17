@@ -168,6 +168,14 @@ const LINKS = [
     logo: ""
   },
   {
+    title: "Land-Book",
+    url: "https://land-book.com",
+    description: "Gallery of landing page and website design examples, searchable by industry and layout.",
+    category: "Design Inspiration",
+    dateAdded: "2026-11-17",
+    logo: ""
+  },
+  {
     title: "Logosystem",
     url: "https://logosystem.co/",
     description: "Curated library of logos, wordmarks, and animated marks for branding inspiration.",
