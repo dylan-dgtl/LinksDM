@@ -524,7 +524,7 @@ const LINKS = [
   {
     title: "Elevate SEO",
     url: "https://seo.elevatedm.ca",
-    description: "All-in-one SEO toolset covering Google and Google Maps rankings, plus whether AI assistants recommend your business.",
+    description: "All-in-one SEO toolset covering keyword research, site audits, Google and Google Maps rankings, plus whether AI assistants recommend your business.",
     category: "SEO Analytics",
     dateAdded: "2026-10-30",
     logo: ""
