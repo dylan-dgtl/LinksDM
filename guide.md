@@ -122,9 +122,9 @@ localStorage.removeItem("linksdm_hidden_links");
 
 then refresh the page.
 
-## 6. Promoted placements (paid)
+## 6. Featured placements (paid)
 
-A "Promoted" strip sits at the very top of the homepage, above "Latest." It only shows when at least one link is currently marked as promoted — otherwise it stays completely hidden, so there's never an empty bar on the page.
+A "Featured" strip sits at the very top of the homepage, above "Latest." It only shows when at least one link is currently marked as featured — otherwise it stays completely hidden, so there's never an empty bar on the page.
 
 **How to feature a link once someone pays:**
 
@@ -134,12 +134,12 @@ A "Promoted" strip sits at the very top of the homepage, above "Latest." It only
    featured: true,
    featuredUntil: "2026-12-20"
    ```
-   `featuredUntil` is the last day it should appear in the Promoted strip, based on which tier they paid for (see pricing below). The site checks this date on every page load and on every build — once it passes, the link disappears from Promoted automatically and goes back to showing only in its normal category column. You never have to remember to remove it.
+   `featuredUntil` is the last day it should appear in the Featured strip, based on which tier they paid for (see pricing below). The site checks this date on every page load and on every build — once it passes, the link disappears from Featured automatically and goes back to showing only in its normal category column. You never have to remember to remove it.
 3. Save, run the pre-render step if you're testing locally (`node build/prerender.js`), and push like any other `data.js` change.
 
 **Keeping it accurate without manual work:** `netlify/functions/daily-rebuild.js` is a Netlify Scheduled Function that triggers a fresh deploy once a day (7:00 UTC), which re-runs the pre-render step and drops any placement whose `featuredUntil` has passed. This only works once the site is live on Netlify with this folder deployed — it needs nothing else set up.
 
-**Taking payment:** the simplest setup is a Stripe Payment Link per pricing tier (3 days / 1 week / 1 month), with no code required on your end. Link to them from `submit.html` (or wherever you want the "Get Promoted" call-to-action to live). When someone pays, Stripe emails you the confirmation — that's your cue to do step 1 above, picking `featuredUntil` based on which tier they bought. Set your own prices in the Stripe dashboard; nothing here assumes a specific amount.
+**Taking payment:** the simplest setup is a Stripe Payment Link per pricing tier (3 days / 1 week / 1 month), with no code required on your end. Link to them from `submit.html` (or wherever you want the "Get Featured" call-to-action to live). When someone pays, Stripe emails you the confirmation — that's your cue to do step 1 above, picking `featuredUntil` based on which tier they bought. Set your own prices in the Stripe dashboard; nothing here assumes a specific amount.
 
 ## 7. The hero section
 

@@ -245,7 +245,7 @@ function latestCardHtml(link, opts) {
       <span class="row-logo">${logo}</span>
       <span class="latest-card-text">
         <span class="row-title">${escapeHtml(link.title)}</span>
-        ${opts.promoted ? `<span class="promoted-badge">Promoted</span>` : ""}
+        ${opts.featured ? `<span class="featured-badge">Featured</span>` : ""}
         <p class="row-desc">${escapeHtml(link.description || "")}</p>
       </span>
     </a>
@@ -258,23 +258,23 @@ function renderLatestStrip(items) {
   strip.innerHTML = items.map((link) => latestCardHtml(link)).join("");
 }
 
-// Paid "Promoted" placements. A link only shows here while `featured` is
+// Paid "Featured" placements. A link only shows here while `featured` is
 // true AND today is on or before `featuredUntil` — once that date passes
 // it drops out automatically on the next render, no manual cleanup
 // needed. The section itself hides via CSS when this list is empty.
-function isActivePromotion(link) {
+function isActiveFeature(link) {
   if (!link.featured || !link.featuredUntil) return false;
   const until = new Date(link.featuredUntil + "T23:59:59");
   return until >= new Date();
 }
 
-function renderPromotedStrip(allLinks) {
-  const strip = document.getElementById("promotedStrip");
+function renderFeaturedStrip(allLinks) {
+  const strip = document.getElementById("featuredStrip");
   if (!strip) return;
-  const promoted = allLinks
-    .filter(isActivePromotion)
+  const featured = allLinks
+    .filter(isActiveFeature)
     .sort((a, b) => new Date(b.dateAdded) - new Date(a.dateAdded));
-  strip.innerHTML = promoted.map((link) => latestCardHtml(link, { promoted: true })).join("");
+  strip.innerHTML = featured.map((link) => latestCardHtml(link, { featured: true })).join("");
 }
 
 function columnHtml(id, heading, items, opts) {
@@ -549,7 +549,7 @@ function renderColumns() {
   const categories = getCategories();
 
   renderLatestStrip(latest);
-  renderPromotedStrip(allLinks);
+  renderFeaturedStrip(allLinks);
   renderCategoryNav();
 
   const colCount = getColumnCount();
@@ -858,39 +858,6 @@ if (document.getElementById("categoryContent")) {
   renderCategoryPage();
 }
 
-// ============================================================
-// LATEST STRIP ARROWS
-// ============================================================
-(function setupLatestArrows() {
-  const strip = document.getElementById("latestStrip");
-  const prevBtn = document.getElementById("latestPrev");
-  const nextBtn = document.getElementById("latestNext");
-  if (!strip || !prevBtn || !nextBtn) return;
-
-  function updateArrowState() {
-    const maxScroll = strip.scrollWidth - strip.clientWidth;
-    prevBtn.disabled = strip.scrollLeft <= 5;
-    nextBtn.disabled = strip.scrollLeft >= maxScroll - 5;
-  }
-
-  function scrollByCards(direction) {
-    const card = strip.querySelector(".latest-card");
-    const step = card ? card.getBoundingClientRect().width + 16 : strip.clientWidth * 0.8;
-    strip.scrollBy({ left: direction * step * 2, behavior: "smooth" });
-  }
-
-  prevBtn.addEventListener("click", () => scrollByCards(-1));
-  nextBtn.addEventListener("click", () => scrollByCards(1));
-  strip.addEventListener("scroll", updateArrowState);
-  window.addEventListener("resize", updateArrowState);
-
-  // Re-check after content renders (renderColumns runs synchronously above,
-  // but a fresh MutationObserver keeps arrow state correct if items change later).
-  const observer = new MutationObserver(updateArrowState);
-  observer.observe(strip, { childList: true });
-
-  updateArrowState();
-})();
 
 // ============================================================
 // AI PROMPTS — Basic / Detailed (each expands its own in-place panel when
