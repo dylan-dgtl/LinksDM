@@ -172,6 +172,7 @@ function rowHtml(link, isExtra, opts) {
         <span class="row-logo">${logo}</span>
         <span class="row-text">
           <span class="row-title">${escapeHtml(link.title)}</span>
+          ${opts.featured ? `<span class="featured-badge">Featured</span>` : ""}
           <p class="row-desc">${escapeHtml(link.description || "")}</p>
           ${dateHtml}
         </span>
@@ -224,32 +225,10 @@ function newTableRowHtml(link) {
   `;
 }
 
+// Latest + Featured rows use the same row markup as every category
+// column, so the two top sections look like the rest of the page.
 function latestCardHtml(link, opts) {
-  opts = opts || {};
-  const domain = getDomain(link.url);
-  let logo;
-  if (link.logo) {
-    logo = `<img src="${escapeHtml(link.logo)}" alt="" loading="lazy" onerror="showPlaceholderIcon(this)">`;
-  } else if (domain) {
-    const firstSrc = faviconSources(domain)[0];
-    logo = `<img src="${escapeHtml(firstSrc)}" alt="" loading="lazy" onerror="tryNextFavicon(this, '${escapeHtml(domain)}', 1)">`;
-  } else {
-    logo = PLACEHOLDER_ICON;
-  }
-
-  return `
-    <a class="latest-card"
-       href="${escapeHtml(withSource(link.url))}"
-       target="_blank"
-       rel="noopener noreferrer">
-      <span class="row-logo">${logo}</span>
-      <span class="latest-card-text">
-        <span class="row-title">${escapeHtml(link.title)}</span>
-        ${opts.featured ? `<span class="featured-badge">Featured</span>` : ""}
-        <p class="row-desc">${escapeHtml(link.description || "")}</p>
-      </span>
-    </a>
-  `;
+  return rowHtml(link, false, { featured: !!(opts && opts.featured) });
 }
 
 // Paid "Featured" placements — keep in sync with script.js's

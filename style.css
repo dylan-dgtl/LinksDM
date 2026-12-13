@@ -316,12 +316,13 @@ a { color: inherit; text-decoration: none; }
   padding: 40px 32px 80px;
 }
 
-/* Featured + Latest — two columns side by side, each a vertical list
-   of cards (not a horizontal scroll strip). */
+/* Featured + Latest — two columns side by side, styled as the same
+   .link-column boxes the category sections use. */
 .top-columns {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 28px;
+  align-items: start;
   margin-bottom: 28px;
 }
 
@@ -342,13 +343,13 @@ a { color: inherit; text-decoration: none; }
    shows an empty column to visitors. On mobile (single-column layout)
    this also means "Latest" moves up to take its place when nothing is
    featured. */
-.featured-section:not(:has(.latest-card)) {
+.featured-section:not(:has(.link-row)) {
   display: none;
 }
 
 .featured-badge {
   display: inline-block;
-  margin-top: 2px;
+  margin: 0 0 4px;
   padding: 1px 6px;
   border-radius: 999px;
   background: var(--accent);
@@ -357,52 +358,6 @@ a { color: inherit; text-decoration: none; }
   font-weight: 600;
   letter-spacing: 0.03em;
   text-transform: uppercase;
-}
-
-.latest-strip {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.latest-card {
-  width: 100%;
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  padding: 10px;
-  border-radius: 10px;
-  background: var(--surface);
-  box-shadow: var(--card-shadow);
-  color: inherit;
-  text-decoration: none;
-  transition: box-shadow .12s, transform .12s;
-}
-
-.latest-card:hover {
-  box-shadow: 0 8px 20px rgba(30, 58, 95, 0.14), 0 2px 5px rgba(30, 58, 95, 0.08);
-  transform: translateY(-1px);
-}
-
-.latest-card .row-logo {
-  width: 17px;
-  height: 17px;
-}
-
-.latest-card .row-title {
-  font-size: 11.5px;
-}
-
-.latest-card .row-desc {
-  font-size: 10.5px;
-}
-
-.latest-card-text {
-  min-width: 0;
-}
-
-.latest-card .row-logo {
-  margin-top: 1px;
 }
 
 /* Category pill nav */
