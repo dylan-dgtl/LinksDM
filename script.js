@@ -224,7 +224,8 @@ function newTableRowHtml(link) {
   `;
 }
 
-function latestCardHtml(link) {
+function latestCardHtml(link, opts) {
+  opts = opts || {};
   const domain = getDomain(link.url);
   let logo;
   if (link.logo) {
@@ -244,6 +245,7 @@ function latestCardHtml(link) {
       <span class="row-logo">${logo}</span>
       <span class="latest-card-text">
         <span class="row-title">${escapeHtml(link.title)}</span>
+        ${opts.promoted ? `<span class="promoted-badge">Promoted</span>` : ""}
         <p class="row-desc">${escapeHtml(link.description || "")}</p>
       </span>
     </a>
@@ -253,7 +255,26 @@ function latestCardHtml(link) {
 function renderLatestStrip(items) {
   const strip = document.getElementById("latestStrip");
   if (!strip) return;
-  strip.innerHTML = items.map(latestCardHtml).join("");
+  strip.innerHTML = items.map((link) => latestCardHtml(link)).join("");
+}
+
+// Paid "Promoted" placements. A link only shows here while `featured` is
+// true AND today is on or before `featuredUntil` — once that date passes
+// it drops out automatically on the next render, no manual cleanup
+// needed. The section itself hides via CSS when this list is empty.
+function isActivePromotion(link) {
+  if (!link.featured || !link.featuredUntil) return false;
+  const until = new Date(link.featuredUntil + "T23:59:59");
+  return until >= new Date();
+}
+
+function renderPromotedStrip(allLinks) {
+  const strip = document.getElementById("promotedStrip");
+  if (!strip) return;
+  const promoted = allLinks
+    .filter(isActivePromotion)
+    .sort((a, b) => new Date(b.dateAdded) - new Date(a.dateAdded));
+  strip.innerHTML = promoted.map((link) => latestCardHtml(link, { promoted: true })).join("");
 }
 
 function columnHtml(id, heading, items, opts) {
@@ -528,6 +549,7 @@ function renderColumns() {
   const categories = getCategories();
 
   renderLatestStrip(latest);
+  renderPromotedStrip(allLinks);
   renderCategoryNav();
 
   const colCount = getColumnCount();

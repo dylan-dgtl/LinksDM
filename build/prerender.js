@@ -224,7 +224,8 @@ function newTableRowHtml(link) {
   `;
 }
 
-function latestCardHtml(link) {
+function latestCardHtml(link, opts) {
+  opts = opts || {};
   const domain = getDomain(link.url);
   let logo;
   if (link.logo) {
@@ -244,10 +245,29 @@ function latestCardHtml(link) {
       <span class="row-logo">${logo}</span>
       <span class="latest-card-text">
         <span class="row-title">${escapeHtml(link.title)}</span>
+        ${opts.promoted ? `<span class="promoted-badge">Promoted</span>` : ""}
         <p class="row-desc">${escapeHtml(link.description || "")}</p>
       </span>
     </a>
   `;
+}
+
+// Paid "Promoted" placements — keep in sync with script.js's
+// isActivePromotion/renderPromotedStrip. A link only pre-renders here
+// while `featured` is true AND today is on or before `featuredUntil`.
+// Netlify re-runs this build daily (see netlify/functions/daily-rebuild.js)
+// so expired placements disappear on their own without a manual push.
+function isActivePromotion(link) {
+  if (!link.featured || !link.featuredUntil) return false;
+  const until = new Date(link.featuredUntil + "T23:59:59");
+  return until >= new Date();
+}
+
+function renderPromotedHtml(links) {
+  const promoted = links
+    .filter(isActivePromotion)
+    .sort((a, b) => new Date(b.dateAdded) - new Date(a.dateAdded));
+  return promoted.map((link) => latestCardHtml(link, { promoted: true })).join("");
 }
 
 function categorySlug(cat) {
@@ -407,6 +427,7 @@ function main() {
   const columnsHtml = renderColumnsHtml(links);
   const latestHtml = renderLatestStripHtml(links);
   const newLinksHtml = renderNewLinksHtml(links);
+  const promotedHtml = renderPromotedHtml(links);
 
   const files = fs.readdirSync(ROOT).filter((f) => f.endsWith(".html"));
   let changed = 0;
@@ -422,6 +443,7 @@ function main() {
     html = replaceBetweenMarkers(html, "columnsGrid", columnsHtml);
     html = replaceBetweenMarkers(html, "latestStrip", latestHtml);
     html = replaceBetweenMarkers(html, "newLinksList", newLinksHtml);
+    html = replaceBetweenMarkers(html, "promotedStrip", promotedHtml);
 
     // categoryCount / categoryContent are per-category — read the category
     // name straight off this page's own data-category attribute, so there's

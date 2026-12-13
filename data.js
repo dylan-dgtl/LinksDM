@@ -40,6 +40,22 @@
 //     dateAdded: "2026-08-15",
 //     logo: ""
 //   },
+//
+// PAID "PROMOTED" PLACEMENTS (optional — see guide.md "Promoted
+// placements" for the full workflow, pricing tiers, and Stripe setup)
+//   featured      — OPTIONAL. Set to true to show this link in the
+//                   "Promoted" strip at the top of the homepage.
+//   featuredUntil — REQUIRED when featured is true. "YYYY-MM-DD",
+//                   the last day it should show as promoted. The
+//                   site checks this on every build and on every
+//                   page load, so once that date passes the link
+//                   drops out of the Promoted strip automatically —
+//                   it stays in its normal category column as usual,
+//                   it just stops being "Promoted".
+//   Add both fields to an existing link's entry (don't duplicate it)
+//   when someone pays for a promoted placement, e.g.:
+//     featured: true,
+//     featuredUntil: "2026-12-20"
 // ============================================================
 
 const LINKS = [

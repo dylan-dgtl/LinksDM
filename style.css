@@ -320,6 +320,30 @@ a { color: inherit; text-decoration: none; }
   margin-bottom: 28px;
 }
 
+/* Promoted section — paid placements. Hides itself automatically
+   whenever there are no active (unexpired) promoted links, so it never
+   shows an empty strip to visitors. */
+.promoted-section {
+  margin-bottom: 28px;
+}
+
+.promoted-section:not(:has(.latest-card)) {
+  display: none;
+}
+
+.promoted-badge {
+  display: inline-block;
+  margin-top: 2px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
 .latest-strip-wrap {
   position: relative;
   display: flex;

@@ -122,11 +122,30 @@ localStorage.removeItem("linksdm_hidden_links");
 
 then refresh the page.
 
-## 6. The hero section
+## 6. Promoted placements (paid)
+
+A "Promoted" strip sits at the very top of the homepage, above "Latest." It only shows when at least one link is currently marked as promoted — otherwise it stays completely hidden, so there's never an empty bar on the page.
+
+**How to feature a link once someone pays:**
+
+1. In `data.js`, find that link's existing block (don't create a duplicate one — featuring reuses the link's current entry).
+2. Add two fields to it:
+   ```js
+   featured: true,
+   featuredUntil: "2026-12-20"
+   ```
+   `featuredUntil` is the last day it should appear in the Promoted strip, based on which tier they paid for (see pricing below). The site checks this date on every page load and on every build — once it passes, the link disappears from Promoted automatically and goes back to showing only in its normal category column. You never have to remember to remove it.
+3. Save, run the pre-render step if you're testing locally (`node build/prerender.js`), and push like any other `data.js` change.
+
+**Keeping it accurate without manual work:** `netlify/functions/daily-rebuild.js` is a Netlify Scheduled Function that triggers a fresh deploy once a day (7:00 UTC), which re-runs the pre-render step and drops any placement whose `featuredUntil` has passed. This only works once the site is live on Netlify with this folder deployed — it needs nothing else set up.
+
+**Taking payment:** the simplest setup is a Stripe Payment Link per pricing tier (3 days / 1 week / 1 month), with no code required on your end. Link to them from `submit.html` (or wherever you want the "Get Promoted" call-to-action to live). When someone pays, Stripe emails you the confirmation — that's your cue to do step 1 above, picking `featuredUntil` based on which tier they bought. Set your own prices in the Stripe dashboard; nothing here assumes a specific amount.
+
+## 7. The hero section
 
 Under the header is a small intro block: your mascot image beside a heading and one line of supporting copy. It's plain HTML in `index.html` (look for `<section class="hero-bar">`), so to change the wording, just edit the text inside the `<h3>` and `<p>` tags directly and refresh.
 
-## 7. The header navigation, the footer, and the New / Submit / Contact pages
+## 8. The header navigation, the footer, and the New / Submit / Contact pages
 
 The header (top of every page) has three links: **Home**, **New**, and **Submit**. The footer (bottom of every page) repeats those plus a fourth: **Contact Us**.
 
@@ -144,7 +163,7 @@ A few things worth knowing:
 - Both forms have a hidden honeypot field built in as basic spam protection (real visitors never see it; bots that auto-fill every field on a page will trip it, and Netlify quietly discards those submissions).
 - On the Submit form, Category is a dropdown listing the exact category names currently in `data.js`, so submissions come in pre-sorted into a category you already use. If you add a new category to `data.js` (see section 4), remember to add a matching `<option>` to the dropdown in `submit.html` too — it doesn't update itself.
 
-## 8. Put it online (free, ~5 minutes)
+## 9. Put it online (free, ~5 minutes)
 
 You don't need Wix, Squarespace, or any paid host for this — it's static files, so any free static host works. Two easy options:
 
@@ -165,16 +184,16 @@ You don't need Wix, Squarespace, or any paid host for this — it's static files
 
 **Heads up if you go this route:** the Submit and Contact pages' email notifications (section 7) only work on Netlify. GitHub Pages has no equivalent built in, so both forms would need a different service (like Formspree) to send you an email instead.
 
-## 9. Optional: your own domain
+## 10. Optional: your own domain
 
 Both Netlify and GitHub Pages let you point a custom domain (e.g. `links.yourname.com`) at the site for free — you just need to own the domain (through whatever registrar you already use for client domains) and add a CNAME record. Netlify's dashboard has a one-click "Add custom domain" flow with instructions for the exact DNS record to add.
 
-## 10. Quick access day-to-day
+## 11. Quick access day-to-day
 
 * **Desktop:** bookmark the live URL, or pin the tab.
 * **Phone (iOS/Android):** open the site in your browser, then use "Add to Home Screen." It behaves like a lightweight app icon.
 
-## 11. Ideas if you want to extend it later
+## 12. Ideas if you want to extend it later
 
 These aren't built in, but are natural next steps if you outgrow the basic version:
 
