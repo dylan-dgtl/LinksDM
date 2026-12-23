@@ -60,7 +60,7 @@ function loadLinks() {
 const ROW_LIMIT = 8; // keep in sync with script.js
 const LATEST_LIMIT = 7; // links in the homepage "Latest" box (keep in sync: script.js / build/prerender.js)
 const PROMOTED_HOME_LIMIT = 10; // links in the homepage "Featured" box (same)
-const NEW_PAGE_WINDOW_DAYS = 30; // keep in sync with script.js
+const NEW_PAGE_LIMIT = 30; // newest links shown on /new, keep in sync with script.js
 
 // keep in sync with script.js
 const CATEGORY_ORDER = [
@@ -285,6 +285,13 @@ function promoCtaText(allLinks) {
   return `The top spot is ${formatAmount(top.promotedAmount)}. Pay more to take #1, or join from ${formatAmount(PROMOTE_MIN)}.`;
 }
 
+// Homepage version: no "from $5", because the button beside it says that.
+function promoHomeText(allLinks) {
+  const top = getPromotedLinks(allLinks)[0];
+  if (!top) return "No featured links yet. The #1 spot is open.";
+  return `The top spot is ${formatAmount(top.promotedAmount)}. Pay more to take #1.`;
+}
+
 function categorySlug(cat) {
   return cat
     .toLowerCase()
@@ -358,11 +365,9 @@ function renderColumnsHtml(links) {
 }
 
 function renderNewLinksHtml(links) {
-  const cutoff = new Date();
-  cutoff.setDate(cutoff.getDate() - NEW_PAGE_WINDOW_DAYS);
-  const recent = links
-    .filter((l) => new Date(l.dateAdded) >= cutoff)
-    .sort((a, b) => new Date(b.dateAdded) - new Date(a.dateAdded));
+  const recent = [...links]
+    .sort((a, b) => new Date(b.dateAdded) - new Date(a.dateAdded))
+    .slice(0, NEW_PAGE_LIMIT);
   return recent.map(newTableRowHtml).join("");
 }
 
@@ -458,6 +463,7 @@ function main() {
     html = replaceBetweenMarkers(html, "leaderboardList", leaderboardHtml);
     html = replaceBetweenMarkers(html, "latestStrip", latestHtml);
     html = replaceBetweenMarkers(html, "promoCtaText", promoCta);
+    html = replaceBetweenMarkers(html, "promoHomeText", escapeHtml(promoHomeText(links)));
 
     // categoryCount / categoryContent are per-category — read the category
     // name straight off this page's own data-category attribute, so there's

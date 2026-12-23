@@ -8,7 +8,7 @@ This is your personal link library, styled to match Link Lowdown's layout: clean
 linksdm/
 ├── index.html        → home page structure
 ├── category.html     → "Browse by category" page — the full list for one category
-├── new.html          → "New" page — everything added in the last 30 days
+├── new.html          → "New" page — the 30 newest links
 ├── leaderboard.html  → "Leaderboard" page — paid spots, ranked by amount, with the pay button
 ├── ai-prompts.html   → "AI Prompts" page — free Basic prompts + Detailed upsell buttons
 ├── submit.html       → "Submit" page — public form for link suggestions
@@ -127,7 +127,7 @@ then refresh the page.
 
 Anyone can pay what they want (minimum $5 USD) to be listed for 30 days. Links are ranked by how much they paid, highest first, and each one shows its amount. They appear in two places:
 
-- **The homepage "Featured" box**, beside "Latest," shows the top 10. Its **Get featured** button opens the leaderboard page.
+- **The homepage "Featured" box**, beside "Latest," shows the top 10. Its **Get featured from $5** button opens the leaderboard page.
 - **The Leaderboard page** (`leaderboard.html`) shows everyone, plus the rules and the pay button.
 
 **The pay button** in `leaderboard.html` (look for the `PAY BUTTON` comment) opens your Stripe Payment Link: https://buy.stripe.com/3cIdRafdWcY2eiY09J9R600. If you ever make a new link, that's the only place to change it.
@@ -162,7 +162,7 @@ Under the header is a small intro block: your mascot image beside a heading and 
 The header (top of every page) has three links: **Home**, **New**, and **Submit**. The footer (bottom of every page) repeats those plus a fourth: **Contact Us**.
 
 - **Home** (`index.html`) is the main page you already know.
-- **New Links** (`new.html`) shows every link added in the last 30 days, newest first, as one flat list (no categories). The window is controlled by `NEW_PAGE_WINDOW_DAYS` near the top-middle of `script.js` — change that number if you want a longer or shorter window.
+- **New Links** (`new.html`) shows the 30 newest links, newest first, as one flat list (no categories). "See all" in the homepage Latest box opens it. To show more or fewer, change `NEW_PAGE_LIMIT` in both `script.js` and `build/prerender.js`.
 - **Submit a Link** (`submit.html`) is a public form anyone visiting the site can use to suggest a link, with fields for Name, Link, Category, and Description. Link and Category are required. Submitting it takes them to `thank-you.html` and sends **you** an email with what they entered.
 - **Contact Us** (`contact.html`, footer only) is a public form for general questions or feedback, with fields for Name, Email, and Message. Submitting it takes them to `message-sent.html` and, same as Submit, sends **you** an email.
 

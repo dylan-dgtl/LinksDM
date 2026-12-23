@@ -285,6 +285,13 @@ function promoCtaText(allLinks) {
   return `The top spot is ${formatAmount(top.promotedAmount)}. Pay more to take #1, or join from ${formatAmount(PROMOTE_MIN)}.`;
 }
 
+// Homepage version: no "from $5", because the button beside it says that.
+function promoHomeText(allLinks) {
+  const top = getPromotedLinks(allLinks)[0];
+  if (!top) return "No featured links yet. The #1 spot is open.";
+  return `The top spot is ${formatAmount(top.promotedAmount)}. Pay more to take #1.`;
+}
+
 function renderPromotedStrip(allLinks) {
   const strip = document.getElementById("promotedStrip");
   if (strip) strip.innerHTML = promotedListHtml(allLinks, PROMOTED_HOME_LIMIT);
@@ -292,6 +299,8 @@ function renderPromotedStrip(allLinks) {
   if (board) board.innerHTML = promotedListHtml(allLinks);
   const cta = document.getElementById("promoCtaText");
   if (cta) cta.textContent = promoCtaText(allLinks);
+  const homeText = document.getElementById("promoHomeText");
+  if (homeText) homeText.textContent = promoHomeText(allLinks);
 }
 
 function columnHtml(id, heading, items, opts) {
@@ -679,18 +688,15 @@ function renderColumns() {
     .join("");
 }
 
-const NEW_PAGE_WINDOW_DAYS = 30;
+const NEW_PAGE_LIMIT = 30; // newest links shown on /new (keep in sync with build/prerender.js)
 
 function renderNewLinksPage() {
   const list = document.getElementById("newLinksList");
   if (!list) return;
 
-  const cutoff = new Date();
-  cutoff.setDate(cutoff.getDate() - NEW_PAGE_WINDOW_DAYS);
-
-  const recent = getAllLinks()
-    .filter(l => new Date(l.dateAdded) >= cutoff)
-    .sort((a, b) => new Date(b.dateAdded) - new Date(a.dateAdded));
+  const recent = [...getAllLinks()]
+    .sort((a, b) => new Date(b.dateAdded) - new Date(a.dateAdded))
+    .slice(0, NEW_PAGE_LIMIT);
 
   list.innerHTML = recent.map(link => newTableRowHtml(link)).join("");
 
