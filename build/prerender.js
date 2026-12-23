@@ -79,6 +79,7 @@ const CATEGORY_ORDER = [
   "Wallpapers",
   "AI Video Generation",
   "Curated Physical Goods",
+  "Travel & Lifestyle",
 ];
 
 // keep in sync with script.js

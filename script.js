@@ -27,7 +27,8 @@ const CATEGORY_ORDER = [
   "Productivity & Business",
   "Wallpapers",
   "AI Video Generation",
-  "Curated Physical Goods"
+  "Curated Physical Goods",
+  "Travel & Lifestyle"
 ];
 
 // Some categories are broken into subcategories (an optional `subcategory`
@@ -667,6 +668,7 @@ function renderColumns() {
     // order rather than two columns.)
     pinCategoryAfter(colEntries, "Icons & Stock Photos", "SEO Analytics");
     pinCategoryAfter(colEntries, "Productivity & Business", "Icons & Stock Photos");
+    pinCategoryAfter(colEntries, "Travel & Lifestyle", "Productivity & Business");
     pinCategoryAfter(colEntries, "Domains", "AI Video Generation");
     pinCategoryAfter(colEntries, "Fonts", "Domains");
     pinCategoryAfter(colEntries, "Curated Physical Goods", "Fonts");

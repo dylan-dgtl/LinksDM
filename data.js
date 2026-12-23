@@ -425,6 +425,14 @@ const LINKS = [
     dateAdded: "2026-09-15",
     logo: ""
   },
+  {
+    title: "CertWatch",
+    url: "https://certwatch.sh",
+    description: "Checks SSL certificates and domain expiry, and alerts you when a renewal is late.",
+    category: "Hosting",
+    dateAdded: "2026-12-23",
+    logo: ""
+  },
 
   // ---------- Domains ----------
   {
@@ -773,6 +781,24 @@ const LINKS = [
     description: "Premium 4K and 6K wallpaper packs for desktop and mobile, crafted for people who care about the details.",
     category: "Wallpapers",
     dateAdded: "2026-08-24",
+    logo: ""
+  },
+
+  // ---------- Travel & Lifestyle ----------
+  {
+    title: "WarmerThan",
+    url: "https://warmerthan.com",
+    description: "Shows where it's warmer than your city right now, plus climate comparisons and a trip planner by month.",
+    category: "Travel & Lifestyle",
+    dateAdded: "2026-12-23",
+    logo: ""
+  },
+  {
+    title: "StickPicker",
+    url: "https://www.stickpicker.com",
+    description: "Compare golf club specs and prices, then build and share your 14-club bag.",
+    category: "Travel & Lifestyle",
+    dateAdded: "2026-12-23",
     logo: ""
   },
 
