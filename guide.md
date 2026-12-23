@@ -123,11 +123,11 @@ localStorage.removeItem("linksdm_hidden_links");
 
 then refresh the page.
 
-## 6. Promoted placements (paid, pay what you want)
+## 6. Featured placements (paid, pay what you want)
 
 Anyone can pay what they want (minimum $5 USD) to be listed for 30 days. Links are ranked by how much they paid, highest first, and each one shows its amount. They appear in two places:
 
-- **The homepage "Promoted" box**, beside "Latest," shows the top 10. Its **Get promoted** button opens the leaderboard page.
+- **The homepage "Featured" box**, beside "Latest," shows the top 10. Its **Get featured** button opens the leaderboard page.
 - **The Leaderboard page** (`leaderboard.html`) shows everyone, plus the rules and the pay button.
 
 **The pay button** in `leaderboard.html` (look for the `PAY BUTTON` comment) opens your Stripe Payment Link: https://buy.stripe.com/3cIdRafdWcY2eiY09J9R600. If you ever make a new link, that's the only place to change it.
@@ -137,14 +137,14 @@ Anyone can pay what they want (minimum $5 USD) to be listed for 30 days. Links a
 **When someone pays:**
 
 1. In `data.js`, find that link's existing block, or add a new block if the site isn't listed yet. Don't create a duplicate.
-2. Add these fields:
+2. Add these fields (they're named `promoted` in the code, but visitors see "Featured"):
    ```js
    promoted: true,
    promotedAmount: 40,          // what they paid, in USD
    promotedOn: "2026-12-16",    // the day they paid (breaks ties)
    promotedUntil: "2027-01-15"  // last day it shows
    ```
-   Set `promotedUntil` to 30 days after the day you put it live. Once it passes, the link drops out of Promoted automatically on the next page load and build, and goes back to showing only in its category column.
+   Set `promotedUntil` to 30 days after the day you put it live. Once it passes, the link drops out of Featured automatically on the next page load and build, and goes back to showing only in its category column.
 3. Save, run `node build/prerender.js` if you're testing locally, and push.
 
 **If you turn a link down**, refund the payment in Stripe. The leaderboard page promises a full refund.

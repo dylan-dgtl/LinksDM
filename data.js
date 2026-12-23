@@ -41,17 +41,17 @@
 //     logo: ""
 //   },
 //
-// PAID "PROMOTED" PLACEMENTS (optional -- see GUIDE.md "Promoted
+// PAID "FEATURED" PLACEMENTS (optional -- see GUIDE.md "Featured
 // placements" for the full workflow and Stripe setup)
 // Pay what you want, $5 minimum. Highest amount ranks #1.
 //   promoted       -- OPTIONAL. Set to true to show this link in the
-//                     "Promoted" column at the top of the homepage.
+//                     "Featured" box at the top of the homepage.
 //   promotedAmount -- REQUIRED when promoted is true. What they paid,
 //                     in USD, as a number (e.g. 40). Shown next to the
 //                     link and used for ranking, highest first.
 //   promotedUntil  -- REQUIRED when promoted is true. "YYYY-MM-DD",
 //                     the last day it should show. Once that date
-//                     passes it drops out of Promoted automatically
+//                     passes it drops out of Featured automatically
 //                     (it stays in its normal category column).
 //   promotedOn     -- OPTIONAL. "YYYY-MM-DD" they paid. Breaks ties:
 //                     on equal amounts, whoever paid first ranks higher.

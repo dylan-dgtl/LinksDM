@@ -58,8 +58,8 @@ function loadLinks() {
 // ---------- ported display logic (keep in sync with script.js) ----------
 
 const ROW_LIMIT = 8; // keep in sync with script.js
-const LATEST_LIMIT = 5; // links in the homepage "Latest" box (keep in sync: script.js / build/prerender.js)
-const PROMOTED_HOME_LIMIT = 10; // links in the homepage "Promoted" box (same)
+const LATEST_LIMIT = 7; // links in the homepage "Latest" box (keep in sync: script.js / build/prerender.js)
+const PROMOTED_HOME_LIMIT = 10; // links in the homepage "Featured" box (same)
 const NEW_PAGE_WINDOW_DAYS = 30; // keep in sync with script.js
 
 // keep in sync with script.js
@@ -281,7 +281,7 @@ function latestListHtml(allLinks) {
 
 function promoCtaText(allLinks) {
   const top = getPromotedLinks(allLinks)[0];
-  if (!top) return `No promoted links yet. Claim the #1 spot from ${formatAmount(PROMOTE_MIN)}.`;
+  if (!top) return `No featured links yet. Claim the #1 spot from ${formatAmount(PROMOTE_MIN)}.`;
   return `The top spot is ${formatAmount(top.promotedAmount)}. Pay more to take #1, or join from ${formatAmount(PROMOTE_MIN)}.`;
 }
 
