@@ -182,7 +182,7 @@ function rowHtml(link, isExtra, opts) {
           ${dateHtml}
         </span>
         ${opts.promotedAmount != null ? `<span class="promo-amount">${escapeHtml(formatAmount(opts.promotedAmount))}</span>` : ""}
-        ${opts.house ? `<span class="promo-amount promo-house">Our site</span>` : ""}
+        ${opts.housePrice ? `<span class="promo-amount">${escapeHtml(formatAmount(opts.housePrice))}</span>` : ""}
       </a>
       <button type="button"
               class="row-delete"
@@ -274,14 +274,14 @@ function promotedListHtml(allLinks, limit) {
 }
 
 // Links with `housePick: true` are the site owner's own. They show in the
-// homepage Featured box below every paid link, labelled "Our site" instead of
-// a price, and never appear on /leaderboard, which lists paid spots only.
+// homepage Featured box below every paid link, with `housePrice` beside
+// them if set, and never appear on /leaderboard, which lists paid spots only.
 function featuredHomeHtml(allLinks, limit) {
   const room = Math.max(0, limit - getPromotedLinks(allLinks).length);
   return promotedListHtml(allLinks, limit) + allLinks
     .filter((link) => link.housePick && !isActivePromotion(link))
     .slice(0, room)
-    .map((link) => promotedRowHtml(link, { house: true }))
+    .map((link) => promotedRowHtml(link, { housePrice: link.housePrice }))
     .join("");
 }
 
@@ -295,14 +295,14 @@ function latestListHtml(allLinks) {
 
 function promoCtaText(allLinks) {
   const top = getPromotedLinks(allLinks)[0];
-  if (!top) return `No paid spots yet. Claim #1 from ${formatAmount(PROMOTE_MIN)}.`;
+  if (!top) return "";
   return `The top spot is ${formatAmount(top.promotedAmount)}. Pay more to take #1, or join from ${formatAmount(PROMOTE_MIN)}.`;
 }
 
 // Homepage version: no "from $5", because the button beside it says that.
 function promoHomeText(allLinks) {
   const top = getPromotedLinks(allLinks)[0];
-  if (!top) return "No paid spots yet. #1 is open.";
+  if (!top) return "";
   return `The top spot is ${formatAmount(top.promotedAmount)}. Pay more to take #1.`;
 }
 

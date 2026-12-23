@@ -399,11 +399,7 @@ a { color: inherit; text-decoration: none; }
   font-variant-numeric: tabular-nums;
 }
 
-.promo-house {
-  background: none;
-  box-shadow: inset 0 0 0 1px var(--border);
-  color: var(--text-muted);
-}
+.promo-cta-text:empty { display: none; }
 
 .promo-cta {
   display: flex;

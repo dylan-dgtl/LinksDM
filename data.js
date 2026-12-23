@@ -62,9 +62,10 @@
 //     promotedUntil: "2027-01-15"
 //
 //   housePick      -- OPTIONAL. Set to true on your OWN sites to show them
-//                     in the homepage Featured box without a price. They sit
-//                     below every paid link, say "Our site", and don't
+//                     in the homepage Featured box. They sit
+//                     below every paid link and don't
 //                     appear on the leaderboard. No end date.
+//   housePrice     -- OPTIONAL. Amount in USD to show beside it.
 // ============================================================
 
 const LINKS = [
@@ -561,7 +562,8 @@ const LINKS = [
     category: "SEO Analytics",
     dateAdded: "2026-10-30",
     logo: "",
-    housePick: true
+    housePick: true,
+    housePrice: 2
   },
 
   // ---------- Icons & Stock Photos ----------
