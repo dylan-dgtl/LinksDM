@@ -4,7 +4,7 @@
 // ============================================================
 // Netlify runs this before every deploy (see netlify.toml). It reads
 // data.js and writes the resulting link listings directly into the
-// static HTML files — the homepage columns, the Latest strip, each
+// static HTML files — the homepage columns, the Promoted list, each
 // category page's link list, the New page's table, the "Browse by
 // category" pill nav, and the link-count lines in the header/footer —
 // so Google (and any visitor before script.js finishes loading) sees
@@ -58,7 +58,8 @@ function loadLinks() {
 // ---------- ported display logic (keep in sync with script.js) ----------
 
 const ROW_LIMIT = 8; // keep in sync with script.js
-const LATEST_LIMIT = 10; // keep in sync with script.js
+const LATEST_LIMIT = 5; // links in the homepage "Latest" box (keep in sync: script.js / build/prerender.js)
+const PROMOTED_HOME_LIMIT = 10; // links in the homepage "Promoted" box (same)
 const NEW_PAGE_WINDOW_DAYS = 30; // keep in sync with script.js
 
 // keep in sync with script.js
@@ -145,6 +146,12 @@ function faviconSources(domain) {
   ];
 }
 
+// Links someone paid to promote are marked rel="sponsored" everywhere they
+// appear, which is how Google asks for paid links to be labelled.
+function relFor(link) {
+  return link.promoted ? "sponsored noopener noreferrer" : "noopener noreferrer";
+}
+
 function rowHtml(link, isExtra, opts) {
   opts = opts || {};
   const domain = getDomain(link.url);
@@ -168,14 +175,15 @@ function rowHtml(link, isExtra, opts) {
       <a class="row-link"
          href="${escapeHtml(withSource(link.url))}"
          target="_blank"
-         rel="noopener noreferrer">
+         rel="${relFor(link)}">
+        ${opts.rank ? `<span class="promo-rank">${opts.rank}</span>` : ""}
         <span class="row-logo">${logo}</span>
         <span class="row-text">
           <span class="row-title">${escapeHtml(link.title)}</span>
-          ${opts.featured ? `<span class="featured-badge">Featured</span>` : ""}
           <p class="row-desc">${escapeHtml(link.description || "")}</p>
           ${dateHtml}
         </span>
+        ${opts.promotedAmount != null ? `<span class="promo-amount">${escapeHtml(formatAmount(opts.promotedAmount))}</span>` : ""}
       </a>
       <button type="button"
               class="row-delete"
@@ -211,7 +219,7 @@ function newTableRowHtml(link) {
     <a class="new-row"
        href="${escapeHtml(withSource(link.url))}"
        target="_blank"
-       rel="noopener noreferrer"
+       rel="${relFor(link)}"
        data-title="${escapeHtml((link.title || "").toLowerCase())}"
        data-desc="${escapeHtml((link.description || "").toLowerCase())}">
       <span class="new-col new-col-site">
@@ -225,28 +233,56 @@ function newTableRowHtml(link) {
   `;
 }
 
-// Latest + Featured rows use the same row markup as every category
-// column, so the two top sections look like the rest of the page.
-function latestCardHtml(link, opts) {
-  return rowHtml(link, false, { featured: !!(opts && opts.featured) });
+// Promoted rows use the same row markup as every category column.
+function promotedRowHtml(link, opts) {
+  return rowHtml(link, false, opts);
 }
 
-// Paid "Featured" placements — keep in sync with script.js's
-// isActiveFeature/renderFeaturedStrip. A link only pre-renders here
-// while `featured` is true AND today is on or before `featuredUntil`.
-// Netlify re-runs this build daily (see netlify/functions/daily-rebuild.js)
-// so expired placements disappear on their own without a manual push.
-function isActiveFeature(link) {
-  if (!link.featured || !link.featuredUntil) return false;
-  const until = new Date(link.featuredUntil + "T23:59:59");
+// Paid "Promoted" placements (pay what you want, $5 minimum). A link only
+// shows here while `promoted` is true AND today is on or before
+// `promotedUntil` -- once that date passes it drops out automatically on
+// the next render/build. Ranked by `promotedAmount`, highest first; on a
+// tie, whoever paid first (`promotedOn`, else `dateAdded`) ranks higher.
+const PROMOTE_MIN = 5; // keep in sync with script.js
+
+function isActivePromotion(link) {
+  if (!link.promoted || !link.promotedUntil) return false;
+  const until = new Date(link.promotedUntil + "T23:59:59");
   return until >= new Date();
 }
 
-function renderFeaturedHtml(links) {
-  const featured = links
-    .filter(isActiveFeature)
-    .sort((a, b) => new Date(b.dateAdded) - new Date(a.dateAdded));
-  return featured.map((link) => latestCardHtml(link, { featured: true })).join("");
+function getPromotedLinks(allLinks) {
+  const paidOn = (l) => new Date(l.promotedOn || l.dateAdded || 0);
+  return allLinks
+    .filter(isActivePromotion)
+    .sort((a, b) => (Number(b.promotedAmount) || 0) - (Number(a.promotedAmount) || 0) || paidOn(a) - paidOn(b));
+}
+
+function formatAmount(n) {
+  n = Number(n) || 0;
+  return "$" + (Number.isInteger(n) ? n : n.toFixed(2));
+}
+
+// `limit` caps the homepage box; the /leaderboard page shows everyone.
+function promotedListHtml(allLinks, limit) {
+  return getPromotedLinks(allLinks)
+    .slice(0, limit || undefined)
+    .map((link, i) => promotedRowHtml(link, { promotedAmount: Number(link.promotedAmount) || 0, rank: i + 1 }))
+    .join("");
+}
+
+function latestListHtml(allLinks) {
+  return [...allLinks]
+    .sort((a, b) => new Date(b.dateAdded) - new Date(a.dateAdded))
+    .slice(0, LATEST_LIMIT)
+    .map((link) => rowHtml(link, false))
+    .join("");
+}
+
+function promoCtaText(allLinks) {
+  const top = getPromotedLinks(allLinks)[0];
+  if (!top) return `No promoted links yet. Claim the #1 spot from ${formatAmount(PROMOTE_MIN)}.`;
+  return `The top spot is ${formatAmount(top.promotedAmount)}. Pay more to take #1, or join from ${formatAmount(PROMOTE_MIN)}.`;
 }
 
 function categorySlug(cat) {
@@ -319,11 +355,6 @@ function renderColumnsHtml(links) {
   });
 
   return colEntries.map((entries) => `<div class="grid-col">${entries.join("")}</div>`).join("");
-}
-
-function renderLatestStripHtml(links) {
-  const latest = [...links].sort((a, b) => new Date(b.dateAdded) - new Date(a.dateAdded)).slice(0, LATEST_LIMIT);
-  return latest.map(latestCardHtml).join("");
 }
 
 function renderNewLinksHtml(links) {
@@ -404,9 +435,11 @@ function main() {
   const navHtml = renderCategoryNavHtml(links);
   const footerText = footerCountText(links);
   const columnsHtml = renderColumnsHtml(links);
-  const latestHtml = renderLatestStripHtml(links);
   const newLinksHtml = renderNewLinksHtml(links);
-  const featuredHtml = renderFeaturedHtml(links);
+  const promotedHtml = promotedListHtml(links, PROMOTED_HOME_LIMIT);
+  const leaderboardHtml = promotedListHtml(links);
+  const latestHtml = latestListHtml(links);
+  const promoCta = escapeHtml(promoCtaText(links));
 
   const files = fs.readdirSync(ROOT).filter((f) => f.endsWith(".html"));
   let changed = 0;
@@ -420,9 +453,11 @@ function main() {
     html = replaceBetweenMarkers(html, "heroLinkCount", footerText);
     html = replaceBetweenMarkers(html, "categoryNav", navHtml);
     html = replaceBetweenMarkers(html, "columnsGrid", columnsHtml);
-    html = replaceBetweenMarkers(html, "latestStrip", latestHtml);
     html = replaceBetweenMarkers(html, "newLinksList", newLinksHtml);
-    html = replaceBetweenMarkers(html, "featuredStrip", featuredHtml);
+    html = replaceBetweenMarkers(html, "promotedStrip", promotedHtml);
+    html = replaceBetweenMarkers(html, "leaderboardList", leaderboardHtml);
+    html = replaceBetweenMarkers(html, "latestStrip", latestHtml);
+    html = replaceBetweenMarkers(html, "promoCtaText", promoCta);
 
     // categoryCount / categoryContent are per-category — read the category
     // name straight off this page's own data-category attribute, so there's

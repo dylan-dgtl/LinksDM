@@ -41,21 +41,25 @@
 //     logo: ""
 //   },
 //
-// PAID "FEATURED" PLACEMENTS (optional — see guide.md "Featured
-// placements" for the full workflow, pricing tiers, and Stripe setup)
-//   featured      — OPTIONAL. Set to true to show this link in the
-//                   "Featured" strip at the top of the homepage.
-//   featuredUntil — REQUIRED when featured is true. "YYYY-MM-DD",
-//                   the last day it should show as featured. The
-//                   site checks this on every build and on every
-//                   page load, so once that date passes the link
-//                   drops out of the Featured strip automatically —
-//                   it stays in its normal category column as usual,
-//                   it just stops being "Featured".
-//   Add both fields to an existing link's entry (don't duplicate it)
-//   when someone pays for a featured placement, e.g.:
-//     featured: true,
-//     featuredUntil: "2026-12-20"
+// PAID "PROMOTED" PLACEMENTS (optional -- see GUIDE.md "Promoted
+// placements" for the full workflow and Stripe setup)
+// Pay what you want, $5 minimum. Highest amount ranks #1.
+//   promoted       -- OPTIONAL. Set to true to show this link in the
+//                     "Promoted" column at the top of the homepage.
+//   promotedAmount -- REQUIRED when promoted is true. What they paid,
+//                     in USD, as a number (e.g. 40). Shown next to the
+//                     link and used for ranking, highest first.
+//   promotedUntil  -- REQUIRED when promoted is true. "YYYY-MM-DD",
+//                     the last day it should show. Once that date
+//                     passes it drops out of Promoted automatically
+//                     (it stays in its normal category column).
+//   promotedOn     -- OPTIONAL. "YYYY-MM-DD" they paid. Breaks ties:
+//                     on equal amounts, whoever paid first ranks higher.
+//   Add these to an existing link's entry (don't duplicate it), e.g.:
+//     promoted: true,
+//     promotedAmount: 40,
+//     promotedOn: "2026-12-16",
+//     promotedUntil: "2027-01-15"
 // ============================================================
 
 const LINKS = [

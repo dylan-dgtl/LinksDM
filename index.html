@@ -35,6 +35,7 @@
       <nav class="site-nav">
         <a href="/" class="nav-link active">Home</a>
         <a href="/new" class="nav-link">New</a>
+        <a href="/leaderboard" class="nav-link">Leaderboard</a>
         <a href="/ai-prompts" class="nav-link">AI Prompts</a>
         <a href="/submit" class="nav-link">Submit</a>
       </nav>
@@ -87,9 +88,13 @@
 <main class="page-main">
   <p class="status-feedback" id="statusFeedback" hidden></p>
   <div class="top-columns">
-    <section class="link-column top-column featured-section" id="featuredSection">
-      <h3 class="col-heading">Featured</h3>
-      <div class="row-list" id="featuredStrip"><!--PRERENDER:featuredStrip:START--><!--PRERENDER:featuredStrip:END--></div>
+    <section class="link-column top-column promoted-section" id="promotedSection">
+      <h3 class="col-heading">Promoted</h3>
+      <div class="row-list" id="promotedStrip"><!--PRERENDER:promotedStrip:START--><!--PRERENDER:promotedStrip:END--></div>
+      <div class="promo-cta">
+        <p class="promo-cta-text" id="promoCtaText"><!--PRERENDER:promoCtaText:START-->No promoted links yet. Claim the #1 spot from $5.<!--PRERENDER:promoCtaText:END--></p>
+        <a class="promo-cta-btn" href="/leaderboard">Get promoted <span class="arrow">→</span></a>
+      </div>
     </section>
     <section class="link-column top-column latest-section" id="latestSection">
       <h3 class="col-heading">Latest</h3>
@@ -101,13 +106,14 @@
          href="https://land-book.com/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/land-book.com.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'land-book.com', 1)"></span>
         <span class="row-text">
           <span class="row-title">Land-Book</span>
-          
           <p class="row-desc">Gallery of landing page and website design examples, searchable by industry and layout.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -130,13 +136,14 @@
          href="https://rapblaze.com/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/rapblaze.com.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'rapblaze.com', 1)"></span>
         <span class="row-text">
           <span class="row-title">Rap Blaze</span>
-          
           <p class="row-desc">Turns one photo into a short AI video of you in a viral rap trend, ready to post with the trend's sound.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -159,13 +166,14 @@
          href="https://seo.elevatedm.ca/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/seo.elevatedm.ca.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'seo.elevatedm.ca', 1)"></span>
         <span class="row-text">
           <span class="row-title">Elevate SEO</span>
-          
           <p class="row-desc">All-in-one SEO toolset covering keyword research, site audits, Google and Google Maps rankings, plus whether AI assistants recommend your business.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -188,13 +196,14 @@
          href="https://www.shutterstock.com/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/shutterstock.com.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'shutterstock.com', 1)"></span>
         <span class="row-text">
           <span class="row-title">Shutterstock</span>
-          
           <p class="row-desc">Licensed stock photos, illustrations, video, and music, plus AI editing tools.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -217,13 +226,14 @@
          href="https://www.uidesign.tips/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/uidesign.tips.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'uidesign.tips', 1)"></span>
         <span class="row-text">
           <span class="row-title">UI Design Tips</span>
-          
           <p class="row-desc">Short UI and UX design tips with visual examples and landing page teardowns.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -231,151 +241,6 @@
               onclick="removeLink(event, this.dataset.url)"
               title="Remove this link"
               aria-label="Remove UI Design Tips">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M4 7h16"></path>
-          <path d="M9 7V4h6v3"></path>
-          <path d="M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13"></path>
-        </svg>
-      </button>
-    </div>
-  
-    <div class="link-row"
-       data-title="hausdraft"
-       data-desc="turns a photo of a room, facade, or yard into an ai redesign, with floor plans and cost estimates.">
-      <a class="row-link"
-         href="https://hausdraft.com/?utm_source=linksdm.com"
-         target="_blank"
-         rel="noopener noreferrer">
-        <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/hausdraft.com.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'hausdraft.com', 1)"></span>
-        <span class="row-text">
-          <span class="row-title">HausDraft</span>
-          
-          <p class="row-desc">Turns a photo of a room, facade, or yard into an AI redesign, with floor plans and cost estimates.</p>
-          
-        </span>
-      </a>
-      <button type="button"
-              class="row-delete"
-              data-url="https://hausdraft.com"
-              onclick="removeLink(event, this.dataset.url)"
-              title="Remove this link"
-              aria-label="Remove HausDraft">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M4 7h16"></path>
-          <path d="M9 7V4h6v3"></path>
-          <path d="M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13"></path>
-        </svg>
-      </button>
-    </div>
-  
-    <div class="link-row"
-       data-title="navbar gallery"
-       data-desc="curated collection of navigation bar designs from real websites.">
-      <a class="row-link"
-         href="https://www.navbar.gallery/?utm_source=linksdm.com"
-         target="_blank"
-         rel="noopener noreferrer">
-        <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/navbar.gallery.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'navbar.gallery', 1)"></span>
-        <span class="row-text">
-          <span class="row-title">Navbar Gallery</span>
-          
-          <p class="row-desc">Curated collection of navigation bar designs from real websites.</p>
-          
-        </span>
-      </a>
-      <button type="button"
-              class="row-delete"
-              data-url="https://www.navbar.gallery"
-              onclick="removeLink(event, this.dataset.url)"
-              title="Remove this link"
-              aria-label="Remove Navbar Gallery">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M4 7h16"></path>
-          <path d="M9 7V4h6v3"></path>
-          <path d="M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13"></path>
-        </svg>
-      </button>
-    </div>
-  
-    <div class="link-row"
-       data-title="napkin.ai"
-       data-desc="turns text into flowcharts, diagrams, and infographics automatically.">
-      <a class="row-link"
-         href="https://www.napkin.ai/?utm_source=linksdm.com"
-         target="_blank"
-         rel="noopener noreferrer">
-        <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/napkin.ai.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'napkin.ai', 1)"></span>
-        <span class="row-text">
-          <span class="row-title">Napkin.ai</span>
-          
-          <p class="row-desc">Turns text into flowcharts, diagrams, and infographics automatically.</p>
-          
-        </span>
-      </a>
-      <button type="button"
-              class="row-delete"
-              data-url="https://www.napkin.ai"
-              onclick="removeLink(event, this.dataset.url)"
-              title="Remove this link"
-              aria-label="Remove Napkin.ai">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M4 7h16"></path>
-          <path d="M9 7V4h6v3"></path>
-          <path d="M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13"></path>
-        </svg>
-      </button>
-    </div>
-  
-    <div class="link-row"
-       data-title="figma ai"
-       data-desc="figma's built-in ai tools for generating first drafts, editing designs, and speeding up ui work right in the canvas.">
-      <a class="row-link"
-         href="https://www.figma.com/ai/?utm_source=linksdm.com"
-         target="_blank"
-         rel="noopener noreferrer">
-        <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/figma.com.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'figma.com', 1)"></span>
-        <span class="row-text">
-          <span class="row-title">Figma AI</span>
-          
-          <p class="row-desc">Figma's built-in AI tools for generating first drafts, editing designs, and speeding up UI work right in the canvas.</p>
-          
-        </span>
-      </a>
-      <button type="button"
-              class="row-delete"
-              data-url="https://www.figma.com/ai/"
-              onclick="removeLink(event, this.dataset.url)"
-              title="Remove this link"
-              aria-label="Remove Figma AI">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M4 7h16"></path>
-          <path d="M9 7V4h6v3"></path>
-          <path d="M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13"></path>
-        </svg>
-      </button>
-    </div>
-  
-    <div class="link-row"
-       data-title="paper"
-       data-desc="code-based design canvas with mcp support, letting ai agents read and edit designs alongside you.">
-      <a class="row-link"
-         href="https://paper.design/?utm_source=linksdm.com"
-         target="_blank"
-         rel="noopener noreferrer">
-        <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/paper.design.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'paper.design', 1)"></span>
-        <span class="row-text">
-          <span class="row-title">Paper</span>
-          
-          <p class="row-desc">Code-based design canvas with MCP support, letting AI agents read and edit designs alongside you.</p>
-          
-        </span>
-      </a>
-      <button type="button"
-              class="row-delete"
-              data-url="https://paper.design/"
-              onclick="removeLink(event, this.dataset.url)"
-              title="Remove this link"
-              aria-label="Remove Paper">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <path d="M4 7h16"></path>
           <path d="M9 7V4h6v3"></path>
@@ -398,13 +263,14 @@
          href="https://chatgpt.com/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/chatgpt.com.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'chatgpt.com', 1)"></span>
         <span class="row-text">
           <span class="row-title">ChatGPT</span>
-          
           <p class="row-desc">General-purpose AI assistant for research, drafting, and brainstorming.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -427,13 +293,14 @@
          href="https://claude.ai/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/claude.ai.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'claude.ai', 1)"></span>
         <span class="row-text">
           <span class="row-title">Claude</span>
-          
           <p class="row-desc">AI assistant for writing, research, and coding help.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -456,13 +323,14 @@
          href="https://cursor.com/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="/assets/favicons/cursor.png" alt="" loading="lazy" onerror="showPlaceholderIcon(this)"></span>
         <span class="row-text">
           <span class="row-title">Cursor</span>
-          
           <p class="row-desc">AI code editor and agent that turns prompts and ideas into working code.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -485,13 +353,14 @@
          href="https://gemini.google.com/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/gemini.google.com.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'gemini.google.com', 1)"></span>
         <span class="row-text">
           <span class="row-title">Google Gemini</span>
-          
           <p class="row-desc">Google's AI assistant for chat, research, and everyday productivity tasks.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -514,13 +383,14 @@
          href="https://www.gumloop.com/pipeline?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/gumloop.com.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'gumloop.com', 1)"></span>
         <span class="row-text">
           <span class="row-title">Gumloop</span>
-          
           <p class="row-desc">No-code AI automation builder for connecting tools and workflows.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -543,13 +413,14 @@
          href="https://lovable.dev/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/lovable.dev.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'lovable.dev', 1)"></span>
         <span class="row-text">
           <span class="row-title">Lovable</span>
-          
           <p class="row-desc">AI app builder that creates full web apps and websites from chat prompts.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -572,13 +443,14 @@
          href="https://www.midjourney.com/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/midjourney.com.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'midjourney.com', 1)"></span>
         <span class="row-text">
           <span class="row-title">Midjourney</span>
-          
           <p class="row-desc">AI image generation for concepts, mockups, and creative visuals.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -601,13 +473,14 @@
          href="https://www.perplexity.ai/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/perplexity.ai.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'perplexity.ai', 1)"></span>
         <span class="row-text">
           <span class="row-title">Perplexity</span>
-          
           <p class="row-desc">AI search engine that answers questions with cited sources.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -630,13 +503,14 @@
          href="https://www.skills.sh/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="/assets/favicons/skills-sh.png" alt="" loading="lazy" onerror="showPlaceholderIcon(this)"></span>
         <span class="row-text">
           <span class="row-title">Skills.sh</span>
-          
           <p class="row-desc">Directory for discovering and installing skills built for AI agents.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -659,13 +533,14 @@
          href="https://supahero.io/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="/assets/favicons/supahero.png" alt="" loading="lazy" onerror="showPlaceholderIcon(this)"></span>
         <span class="row-text">
           <span class="row-title">Supahero</span>
-          
           <p class="row-desc">Curated library of standout website hero section designs for inspiration.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -694,13 +569,14 @@
          href="https://www.framer.com/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/framer.com.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'framer.com', 1)"></span>
         <span class="row-text">
           <span class="row-title">Framer</span>
-          
           <p class="row-desc">Design and publish responsive websites with built-in animations and a CMS.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -723,13 +599,14 @@
          href="https://www.shopify.com/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/shopify.com.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'shopify.com', 1)"></span>
         <span class="row-text">
           <span class="row-title">Shopify</span>
-          
           <p class="row-desc">E-commerce platform for building and managing online stores.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -752,13 +629,14 @@
          href="https://www.squarespace.com/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/squarespace.com.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'squarespace.com', 1)"></span>
         <span class="row-text">
           <span class="row-title">Squarespace</span>
-          
           <p class="row-desc">All-in-one website builder popular with small businesses.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -781,13 +659,14 @@
          href="https://webflow.com/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/webflow.com.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'webflow.com', 1)"></span>
         <span class="row-text">
           <span class="row-title">Webflow</span>
-          
           <p class="row-desc">Visual web design tool with clean code export and CMS options.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -810,13 +689,14 @@
          href="https://www.wix.com/studio?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/wix.com.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'wix.com', 1)"></span>
         <span class="row-text">
           <span class="row-title">Wix Studio</span>
-          
           <p class="row-desc">Advanced web design platform built for freelancers and agencies.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -839,13 +719,14 @@
          href="https://wordpress.org/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/wordpress.org.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'wordpress.org', 1)"></span>
         <span class="row-text">
           <span class="row-title">WordPress</span>
-          
           <p class="row-desc">Widely used CMS and website platform with extensive plugin and theme support.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -874,13 +755,14 @@
          href="https://www.cloudflare.com/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/cloudflare.com.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'cloudflare.com', 1)"></span>
         <span class="row-text">
           <span class="row-title">Cloudflare</span>
-          
           <p class="row-desc">CDN, DNS, and security platform that speeds up and protects websites.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -903,13 +785,14 @@
          href="https://www.hostinger.com/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/hostinger.com.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'hostinger.com', 1)"></span>
         <span class="row-text">
           <span class="row-title">Hostinger</span>
-          
           <p class="row-desc">Web hosting provider offering shared, VPS, and cloud hosting plans.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -932,13 +815,14 @@
          href="https://www.netlify.com/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/netlify.com.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'netlify.com', 1)"></span>
         <span class="row-text">
           <span class="row-title">Netlify</span>
-          
           <p class="row-desc">Hosting and deployment platform for static sites and web apps.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -961,13 +845,14 @@
          href="https://railway.app/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/railway.app.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'railway.app', 1)"></span>
         <span class="row-text">
           <span class="row-title">Railway</span>
-          
           <p class="row-desc">Cloud platform for deploying and hosting apps and backend services.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -990,13 +875,14 @@
          href="https://render.com/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/render.com.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'render.com', 1)"></span>
         <span class="row-text">
           <span class="row-title">Render</span>
-          
           <p class="row-desc">Cloud platform for hosting web services, static sites, and databases with automatic deploys from Git.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -1019,13 +905,14 @@
          href="https://vercel.com/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/vercel.com.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'vercel.com', 1)"></span>
         <span class="row-text">
           <span class="row-title">Vercel</span>
-          
           <p class="row-desc">Deployment platform for frontend frameworks like Next.js, with instant previews for every push.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -1054,13 +941,14 @@
          href="https://www.cloudflare.com/products/registrar/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="/assets/favicons/cloudflare-registrar.png" alt="" loading="lazy" onerror="showPlaceholderIcon(this)"></span>
         <span class="row-text">
           <span class="row-title">Cloudflare Registrar</span>
-          
           <p class="row-desc">Domain registration and renewals at cost, with no markup or hidden fees.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -1083,13 +971,14 @@
          href="https://www.dynadot.com/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="/assets/favicons/dynadot.png" alt="" loading="lazy" onerror="showPlaceholderIcon(this)"></span>
         <span class="row-text">
           <span class="row-title">Dynadot</span>
-          
           <p class="row-desc">Domain registration and management with DNS, privacy, and transfer tools.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -1112,13 +1001,14 @@
          href="https://www.namecheap.com/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="/assets/favicons/namecheap.png" alt="" loading="lazy" onerror="showPlaceholderIcon(this)"></span>
         <span class="row-text">
           <span class="row-title">Namecheap</span>
-          
           <p class="row-desc">Affordable domain registrar with 24/7 support.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -1141,13 +1031,14 @@
          href="https://porkbun.com/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/porkbun.com.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'porkbun.com', 1)"></span>
         <span class="row-text">
           <span class="row-title">Porkbun</span>
-          
           <p class="row-desc">Domain registrar for buying and managing domain names.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -1176,13 +1067,14 @@
          href="https://elevatedigitalsupply.com/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/elevatedigitalsupply.com.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'elevatedigitalsupply.com', 1)"></span>
         <span class="row-text">
           <span class="row-title">Elevate Digital Supply Wallpapers</span>
-          
           <p class="row-desc">Premium 4K and 6K wallpaper packs for desktop and mobile, crafted for people who care about the details.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -1211,13 +1103,14 @@
          href="https://higgsfield.ai/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="/assets/favicons/higgsfield.png" alt="" loading="lazy" onerror="showPlaceholderIcon(this)"></span>
         <span class="row-text">
           <span class="row-title">Higgsfield</span>
-          
           <p class="row-desc">AI video, image, and voice generation with cinematic camera controls.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -1240,13 +1133,14 @@
          href="https://www.krea.ai/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="/assets/favicons/krea.png" alt="" loading="lazy" onerror="showPlaceholderIcon(this)"></span>
         <span class="row-text">
           <span class="row-title">Krea</span>
-          
           <p class="row-desc">AI creative suite for generating and enhancing images and video.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -1269,13 +1163,14 @@
          href="https://runway.com/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="/assets/favicons/runway.png" alt="" loading="lazy" onerror="showPlaceholderIcon(this)"></span>
         <span class="row-text">
           <span class="row-title">Runway</span>
-          
           <p class="row-desc">AI creative suite for generating and editing video, image, and audio content.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -1298,13 +1193,14 @@
          href="https://rapblaze.com/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/rapblaze.com.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'rapblaze.com', 1)"></span>
         <span class="row-text">
           <span class="row-title">Rap Blaze</span>
-          
           <p class="row-desc">Turns one photo into a short AI video of you in a viral rap trend, ready to post with the trend's sound.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -1333,13 +1229,14 @@
          href="https://developer.apple.com/design/awards/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/developer.apple.com.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'developer.apple.com', 1)"></span>
         <span class="row-text">
           <span class="row-title">Apple Design Awards</span>
-          
           <p class="row-desc">Apple's yearly showcase of standout app and game design across six award categories.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -1362,13 +1259,14 @@
          href="https://www.awwwards.com/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/awwwards.com.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'awwwards.com', 1)"></span>
         <span class="row-text">
           <span class="row-title">Awwwards</span>
-          
           <p class="row-desc">Showcase of award-winning website design and web trends.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -1391,13 +1289,14 @@
          href="https://www.behance.net/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/behance.net.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'behance.net', 1)"></span>
         <span class="row-text">
           <span class="row-title">Behance</span>
-          
           <p class="row-desc">Portfolio platform for browsing creative and branding work.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -1420,13 +1319,14 @@
          href="https://www.cosmos.so/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="/assets/favicons/cosmos.png" alt="" loading="lazy" onerror="showPlaceholderIcon(this)"></span>
         <span class="row-text">
           <span class="row-title">Cosmos</span>
-          
           <p class="row-desc">Visual bookmarking tool for curating and organizing design inspiration.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -1449,13 +1349,14 @@
          href="https://dribbble.com/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/dribbble.com.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'dribbble.com', 1)"></span>
         <span class="row-text">
           <span class="row-title">Dribbble</span>
-          
           <p class="row-desc">Design inspiration and portfolios from designers worldwide.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -1478,13 +1379,14 @@
          href="https://land-book.com/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/land-book.com.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'land-book.com', 1)"></span>
         <span class="row-text">
           <span class="row-title">Land-Book</span>
-          
           <p class="row-desc">Gallery of landing page and website design examples, searchable by industry and layout.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -1507,13 +1409,14 @@
          href="https://logosystem.co/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/logosystem.co.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'logosystem.co', 1)"></span>
         <span class="row-text">
           <span class="row-title">Logosystem</span>
-          
           <p class="row-desc">Curated library of logos, wordmarks, and animated marks for branding inspiration.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -1536,13 +1439,14 @@
          href="https://mobbin.com/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/mobbin.com.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'mobbin.com', 1)"></span>
         <span class="row-text">
           <span class="row-title">Mobbin</span>
-          
           <p class="row-desc">Searchable library of real mobile and web app UI screens.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -1565,13 +1469,14 @@
          href="https://www.navbar.gallery/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/navbar.gallery.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'navbar.gallery', 1)"></span>
         <span class="row-text">
           <span class="row-title">Navbar Gallery</span>
-          
           <p class="row-desc">Curated collection of navigation bar designs from real websites.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -1594,13 +1499,14 @@
          href="https://www.pexels.com/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/pexels.com.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'pexels.com', 1)"></span>
         <span class="row-text">
           <span class="row-title">Pexels</span>
-          
           <p class="row-desc">Free stock photos and videos for commercial use.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -1623,13 +1529,14 @@
          href="https://same.energy/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/same.energy.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'same.energy', 1)"></span>
         <span class="row-text">
           <span class="row-title">Same Energy</span>
-          
           <p class="row-desc">AI-powered visual search engine for finding images with a similar look and feel.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -1652,13 +1559,14 @@
          href="https://www.shopify.com/editions?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/shopify.com.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'shopify.com', 1)"></span>
         <span class="row-text">
           <span class="row-title">Shopify Editions</span>
-          
           <p class="row-desc">Shopify's biannual showcase of major new commerce features and platform updates.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -1687,13 +1595,14 @@
          href="https://bestfreefonts.com/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="/assets/favicons/bestfreefonts.png" alt="" loading="lazy" onerror="showPlaceholderIcon(this)"></span>
         <span class="row-text">
           <span class="row-title">Best Free Fonts</span>
-          
           <p class="row-desc">Curated directory of free fonts for branding, web, and editorial design.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -1716,13 +1625,14 @@
          href="https://fontsinuse.com/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/fontsinuse.com.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'fontsinuse.com', 1)"></span>
         <span class="row-text">
           <span class="row-title">Fonts In Use</span>
-          
           <p class="row-desc">Searchable archive of real-world typography examples by typeface.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -1745,13 +1655,14 @@
          href="https://www.fontshare.com/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/fontshare.com.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'fontshare.com', 1)"></span>
         <span class="row-text">
           <span class="row-title">Fontshare</span>
-          
           <p class="row-desc">Free fonts from Indian Type Foundry, licensed free for web and print.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -1774,13 +1685,14 @@
          href="https://fonts.google.com/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="/assets/favicons/google-fonts.png" alt="" loading="lazy" onerror="showPlaceholderIcon(this)"></span>
         <span class="row-text">
           <span class="row-title">Google Fonts</span>
-          
           <p class="row-desc">Free, open-source web fonts for any project.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -1809,13 +1721,14 @@
          href="https://buffer.com/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/buffer.com.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'buffer.com', 1)"></span>
         <span class="row-text">
           <span class="row-title">Buffer</span>
-          
           <p class="row-desc">Schedule and publish social media posts across multiple platforms from one calendar.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -1838,13 +1751,14 @@
          href="https://www.hootsuite.com/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/hootsuite.com.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'hootsuite.com', 1)"></span>
         <span class="row-text">
           <span class="row-title">Hootsuite</span>
-          
           <p class="row-desc">All-in-one social media scheduling, inbox, and analytics dashboard.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -1867,13 +1781,14 @@
          href="https://mailchimp.com/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/mailchimp.com.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'mailchimp.com', 1)"></span>
         <span class="row-text">
           <span class="row-title">Mailchimp</span>
-          
           <p class="row-desc">Email marketing platform with a campaign builder, automation, and audience management.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -1896,13 +1811,14 @@
          href="https://www.klaviyo.com/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/klaviyo.com.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'klaviyo.com', 1)"></span>
         <span class="row-text">
           <span class="row-title">Klaviyo</span>
-          
           <p class="row-desc">Email and SMS marketing built for ecommerce brands.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -1925,13 +1841,14 @@
          href="https://www.jasper.ai/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/jasper.ai.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'jasper.ai', 1)"></span>
         <span class="row-text">
           <span class="row-title">Jasper</span>
-          
           <p class="row-desc">AI writing assistant trained on your brand voice for marketing copy.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -1954,13 +1871,14 @@
          href="https://www.copy.ai/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/copy.ai.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'copy.ai', 1)"></span>
         <span class="row-text">
           <span class="row-title">Copy.ai</span>
-          
           <p class="row-desc">Template-driven AI copywriting for ads, emails, and social captions.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -1983,13 +1901,14 @@
          href="https://unbounce.com/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/unbounce.com.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'unbounce.com', 1)"></span>
         <span class="row-text">
           <span class="row-title">Unbounce</span>
-          
           <p class="row-desc">Landing page builder with built-in A/B testing for conversion rate optimization.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -2012,13 +1931,14 @@
          href="https://instapage.com/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/instapage.com.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'instapage.com', 1)"></span>
         <span class="row-text">
           <span class="row-title">Instapage</span>
-          
           <p class="row-desc">Landing page platform with AI-assisted split testing and personalization.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -2041,13 +1961,14 @@
          href="https://clickup.com/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/clickup.com.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'clickup.com', 1)"></span>
         <span class="row-text">
           <span class="row-title">ClickUp</span>
-          
           <p class="row-desc">Customizable workspace for planning, tracking, and reporting on marketing campaigns.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -2070,13 +1991,14 @@
          href="https://monday.com/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/monday.com.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'monday.com', 1)"></span>
         <span class="row-text">
           <span class="row-title">monday.com</span>
-          
           <p class="row-desc">Visual work management platform for campaign planning and team collaboration.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -2099,13 +2021,14 @@
          href="https://www.similarweb.com/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/similarweb.com.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'similarweb.com', 1)"></span>
         <span class="row-text">
           <span class="row-title">SimilarWeb</span>
-          
           <p class="row-desc">Traffic and digital performance benchmarking for any website.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -2128,13 +2051,14 @@
          href="https://www.spyfu.com/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/spyfu.com.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'spyfu.com', 1)"></span>
         <span class="row-text">
           <span class="row-title">SpyFu</span>
-          
           <p class="row-desc">See a competitor's paid and organic keywords, ads, and ranking history.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -2163,13 +2087,14 @@
          href="https://developer.apple.com/design/human-interface-guidelines/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="/assets/favicons/apple-hig.png" alt="" loading="lazy" onerror="showPlaceholderIcon(this)"></span>
         <span class="row-text">
           <span class="row-title">Apple Human Interface Guidelines</span>
-          
           <p class="row-desc">Official Apple guidance for designing interfaces across its platforms.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -2192,13 +2117,14 @@
          href="https://css-tricks.com/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/css-tricks.com.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'css-tricks.com', 1)"></span>
         <span class="row-text">
           <span class="row-title">CSS-Tricks</span>
-          
           <p class="row-desc">Reference and tutorials for CSS and front-end techniques.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -2221,13 +2147,14 @@
          href="https://degreeless.design/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="/assets/favicons/degreeless.png" alt="" loading="lazy" onerror="showPlaceholderIcon(this)"></span>
         <span class="row-text">
           <span class="row-title">Degreeless.Design</span>
-          
           <p class="row-desc">Curated design and UX resources and courses for self-taught designers.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -2250,13 +2177,14 @@
          href="https://www.indiehackers.com/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/indiehackers.com.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'indiehackers.com', 1)"></span>
         <span class="row-text">
           <span class="row-title">Indie Hackers</span>
-          
           <p class="row-desc">Community and stories from people building independent businesses.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -2279,13 +2207,14 @@
          href="https://scrimba.com/intro-to-ui-design-fundamentals-c0q?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="/assets/favicons/scrimba.png" alt="" loading="lazy" onerror="showPlaceholderIcon(this)"></span>
         <span class="row-text">
           <span class="row-title">Intro to UI Design Fundamentals</span>
-          
           <p class="row-desc">Free course teaching UI design fundamentals using just HTML and CSS.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -2308,13 +2237,14 @@
          href="https://lawsofux.com/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="/assets/favicons/lawsofux.svg" alt="" loading="lazy" onerror="showPlaceholderIcon(this)"></span>
         <span class="row-text">
           <span class="row-title">Laws of UX</span>
-          
           <p class="row-desc">UX psychology principles designers can apply when building interfaces.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -2337,13 +2267,14 @@
          href="https://www.smashingmagazine.com/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/smashingmagazine.com.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'smashingmagazine.com', 1)"></span>
         <span class="row-text">
           <span class="row-title">Smashing Magazine</span>
-          
           <p class="row-desc">Articles on web design, UX, and front-end development.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -2366,13 +2297,14 @@
          href="https://www.uidesign.tips/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/uidesign.tips.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'uidesign.tips', 1)"></span>
         <span class="row-text">
           <span class="row-title">UI Design Tips</span>
-          
           <p class="row-desc">Short UI and UX design tips with visual examples and landing page teardowns.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -2395,13 +2327,14 @@
          href="https://uxcel.com/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="/assets/favicons/uxcel.png" alt="" loading="lazy" onerror="showPlaceholderIcon(this)"></span>
         <span class="row-text">
           <span class="row-title">Uxcel</span>
-          
           <p class="row-desc">Interactive courses for learning UX design and product management skills.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -2430,13 +2363,14 @@
          href="https://www.curated.supply/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="/assets/favicons/curated-supply.png" alt="" loading="lazy" onerror="showPlaceholderIcon(this)"></span>
         <span class="row-text">
           <span class="row-title">Curated Supply</span>
-          
           <p class="row-desc">Curated marketplace for premium tech, homeware, and lifestyle products.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -2465,13 +2399,14 @@
          href="https://www.figma.com/ai/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/figma.com.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'figma.com', 1)"></span>
         <span class="row-text">
           <span class="row-title">Figma AI</span>
-          
           <p class="row-desc">Figma's built-in AI tools for generating first drafts, editing designs, and speeding up UI work right in the canvas.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -2494,13 +2429,14 @@
          href="https://getdesign.md/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/getdesign.md.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'getdesign.md', 1)"></span>
         <span class="row-text">
           <span class="row-title">Getdesign.md</span>
-          
           <p class="row-desc">Browse AI-readable design breakdowns, or request a custom one.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -2523,13 +2459,14 @@
          href="https://hausdraft.com/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/hausdraft.com.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'hausdraft.com', 1)"></span>
         <span class="row-text">
           <span class="row-title">HausDraft</span>
-          
           <p class="row-desc">Turns a photo of a room, facade, or yard into an AI redesign, with floor plans and cost estimates.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -2552,13 +2489,14 @@
          href="https://impeccable.style/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="/assets/favicons/impeccable.svg" alt="" loading="lazy" onerror="showPlaceholderIcon(this)"></span>
         <span class="row-text">
           <span class="row-title">Impeccable</span>
-          
           <p class="row-desc">Gives AI coding agents a better eye for design, cutting generic "AI slop" for cleaner UIs.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -2581,13 +2519,14 @@
          href="https://www.napkin.ai/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/napkin.ai.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'napkin.ai', 1)"></span>
         <span class="row-text">
           <span class="row-title">Napkin.ai</span>
-          
           <p class="row-desc">Turns text into flowcharts, diagrams, and infographics automatically.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -2610,13 +2549,14 @@
          href="https://paper.design/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/paper.design.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'paper.design', 1)"></span>
         <span class="row-text">
           <span class="row-title">Paper</span>
-          
           <p class="row-desc">Code-based design canvas with MCP support, letting AI agents read and edit designs alongside you.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -2639,13 +2579,14 @@
          href="https://styles.refero.design/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="/assets/favicons/refero-styles.png" alt="" loading="lazy" onerror="showPlaceholderIcon(this)"></span>
         <span class="row-text">
           <span class="row-title">Refero Styles</span>
-          
           <p class="row-desc">Curated library of AI-readable design systems from popular product websites.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -2668,13 +2609,14 @@
          href="https://transitions.dev/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/transitions.dev.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'transitions.dev', 1)"></span>
         <span class="row-text">
           <span class="row-title">Transitions.dev</span>
-          
           <p class="row-desc">Copy-paste UI animations and transitions for web apps, plus a skill for AI agents to integrate them directly.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -2697,13 +2639,14 @@
          href="https://www.typeui.sh/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="/assets/favicons/typeui.png" alt="" loading="lazy" onerror="showPlaceholderIcon(this)"></span>
         <span class="row-text">
           <span class="row-title">TypeUI</span>
-          
           <p class="row-desc">Design better websites with AI, then track visitor behavior and performance with TypeUI Insights.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -2726,13 +2669,14 @@
          href="https://ui-ux-pro-max-skill.nextlevelbuilder.io/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="/assets/favicons/ui-ux-pro-max.svg" alt="" loading="lazy" onerror="showPlaceholderIcon(this)"></span>
         <span class="row-text">
           <span class="row-title">UI UX Pro Max</span>
-          
           <p class="row-desc">Design intelligence skill for AI assistants: UI styles, palettes, and UX guidelines.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -2761,13 +2705,14 @@
          href="https://ahrefs.com/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/ahrefs.com.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'ahrefs.com', 1)"></span>
         <span class="row-text">
           <span class="row-title">Ahrefs</span>
-          
           <p class="row-desc">SEO toolset for backlink research, keyword research, and site audits.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -2790,13 +2735,14 @@
          href="https://ads.google.com/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/ads.google.com.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'ads.google.com', 1)"></span>
         <span class="row-text">
           <span class="row-title">Google Ads</span>
-          
           <p class="row-desc">Run search, display, and video ad campaigns to drive traffic and leads.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -2819,13 +2765,14 @@
          href="https://search.google.com/search-console/about?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/search.google.com.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'search.google.com', 1)"></span>
         <span class="row-text">
           <span class="row-title">Google Search Console</span>
-          
           <p class="row-desc">Monitor how Google indexes and ranks your sites.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -2848,13 +2795,14 @@
          href="https://trends.google.com/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/trends.google.com.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'trends.google.com', 1)"></span>
         <span class="row-text">
           <span class="row-title">Google Trends</span>
-          
           <p class="row-desc">Explore search interest over time and by region for any keyword.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -2877,13 +2825,14 @@
          href="https://pagespeed.web.dev/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/pagespeed.web.dev.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'pagespeed.web.dev', 1)"></span>
         <span class="row-text">
           <span class="row-title">PageSpeed Insights</span>
-          
           <p class="row-desc">Test page load speed and Core Web Vitals for any URL.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -2906,13 +2855,14 @@
          href="https://www.semrush.com/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/semrush.com.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'semrush.com', 1)"></span>
         <span class="row-text">
           <span class="row-title">Semrush</span>
-          
           <p class="row-desc">SEO and competitive research: keywords, backlinks, site audits.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -2935,13 +2885,14 @@
          href="https://neilpatel.com/ubersuggest?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/neilpatel.com.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'neilpatel.com', 1)"></span>
         <span class="row-text">
           <span class="row-title">Ubersuggest</span>
-          
           <p class="row-desc">Keyword research, content ideas, and site audit tool.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -2964,13 +2915,14 @@
          href="https://analytics.google.com/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/analytics.google.com.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'analytics.google.com', 1)"></span>
         <span class="row-text">
           <span class="row-title">Google Analytics 4</span>
-          
           <p class="row-desc">The standard free tool for tracking site traffic and user behavior.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -2993,13 +2945,14 @@
          href="https://surferseo.com/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/surferseo.com.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'surferseo.com', 1)"></span>
         <span class="row-text">
           <span class="row-title">Surfer SEO</span>
-          
           <p class="row-desc">Scores content against top-ranking pages while you write.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -3022,13 +2975,14 @@
          href="https://www.screamingfrog.co.uk/seo-spider/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/screamingfrog.co.uk.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'screamingfrog.co.uk', 1)"></span>
         <span class="row-text">
           <span class="row-title">Screaming Frog SEO Spider</span>
-          
           <p class="row-desc">Crawls a site to surface broken links, redirects, and technical SEO issues.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -3051,13 +3005,14 @@
          href="https://seo.elevatedm.ca/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/seo.elevatedm.ca.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'seo.elevatedm.ca', 1)"></span>
         <span class="row-text">
           <span class="row-title">Elevate SEO</span>
-          
           <p class="row-desc">All-in-one SEO toolset covering keyword research, site audits, Google and Google Maps rankings, plus whether AI assistants recommend your business.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -3086,13 +3041,14 @@
          href="https://coolors.co/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="/assets/favicons/coolors.png" alt="" loading="lazy" onerror="showPlaceholderIcon(this)"></span>
         <span class="row-text">
           <span class="row-title">Coolors</span>
-          
           <p class="row-desc">Fast color palette generator with export options.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -3115,13 +3071,14 @@
          href="https://www.flaticon.com/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/flaticon.com.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'flaticon.com', 1)"></span>
         <span class="row-text">
           <span class="row-title">Flaticon</span>
-          
           <p class="row-desc">Large library of free and premium icons.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -3144,13 +3101,14 @@
          href="https://icon-sets.iconify.design/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/icon-sets.iconify.design.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'icon-sets.iconify.design', 1)"></span>
         <span class="row-text">
           <span class="row-title">Iconify</span>
-          
           <p class="row-desc">Search engine for 350,000+ open-source icons across 220+ icon sets.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -3173,13 +3131,14 @@
          href="https://iconsax.io/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="/assets/favicons/iconsax.png" alt="" loading="lazy" onerror="showPlaceholderIcon(this)"></span>
         <span class="row-text">
           <span class="row-title">Iconsax</span>
-          
           <p class="row-desc">Icon library with 50,000+ icons in multiple styles and framework plugins.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -3202,13 +3161,14 @@
          href="https://www.itshover.com/icons?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="/assets/favicons/itshover.png" alt="" loading="lazy" onerror="showPlaceholderIcon(this)"></span>
         <span class="row-text">
           <span class="row-title">Its Hover</span>
-          
           <p class="row-desc">Copy-paste animated icons with smooth hover effects, built for shadcn.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -3231,13 +3191,14 @@
          href="https://lucide.dev/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/lucide.dev.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'lucide.dev', 1)"></span>
         <span class="row-text">
           <span class="row-title">Lucide</span>
-          
           <p class="row-desc">Open-source icon toolkit with a clean, consistent style for web and app UI.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -3260,13 +3221,14 @@
          href="https://www.morphicons.com/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="/assets/favicons/morphicons.png" alt="" loading="lazy" onerror="showPlaceholderIcon(this)"></span>
         <span class="row-text">
           <span class="row-title">Morphicons</span>
-          
           <p class="row-desc">SVG icon library with smooth morphing animations between icon sets.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -3289,13 +3251,14 @@
          href="https://www.shutterstock.com/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/shutterstock.com.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'shutterstock.com', 1)"></span>
         <span class="row-text">
           <span class="row-title">Shutterstock</span>
-          
           <p class="row-desc">Licensed stock photos, illustrations, video, and music, plus AI editing tools.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -3318,13 +3281,14 @@
          href="https://unsplash.com/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/unsplash.com.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'unsplash.com', 1)"></span>
         <span class="row-text">
           <span class="row-title">Unsplash</span>
-          
           <p class="row-desc">Free high-resolution stock photography.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -3353,13 +3317,14 @@
          href="https://calendly.com/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/calendly.com.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'calendly.com', 1)"></span>
         <span class="row-text">
           <span class="row-title">Calendly</span>
-          
           <p class="row-desc">Scheduling links for client discovery calls and meetings.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -3382,13 +3347,14 @@
          href="https://www.loom.com/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/loom.com.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'loom.com', 1)"></span>
         <span class="row-text">
           <span class="row-title">Loom</span>
-          
           <p class="row-desc">Quick screen-recorded videos for client walkthroughs and feedback.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -3411,13 +3377,14 @@
          href="https://www.notion.com/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/notion.com.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'notion.com', 1)"></span>
         <span class="row-text">
           <span class="row-title">Notion</span>
-          
           <p class="row-desc">Docs, notes, and project tracking in one workspace.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -3440,13 +3407,14 @@
          href="https://trello.com/?utm_source=linksdm.com"
          target="_blank"
          rel="noopener noreferrer">
+        
         <span class="row-logo"><img src="https://icons.duckduckgo.com/ip3/trello.com.ico" alt="" loading="lazy" onerror="tryNextFavicon(this, 'trello.com', 1)"></span>
         <span class="row-text">
           <span class="row-title">Trello</span>
-          
           <p class="row-desc">Simple board-based task and project tracking.</p>
           
         </span>
+        
       </a>
       <button type="button"
               class="row-delete"
@@ -3794,6 +3762,7 @@ I want ideas that make someone stop scrolling and think: "I've thought this for 
       <nav class="footer-nav">
         <a href="/" class="nav-link active">Home</a>
         <a href="/new" class="nav-link">New Links</a>
+        <a href="/leaderboard" class="nav-link">Leaderboard</a>
         <a href="/ai-prompts" class="nav-link">AI Prompts</a>
         <a href="/" class="nav-link">Browse by Category</a>
       </nav>

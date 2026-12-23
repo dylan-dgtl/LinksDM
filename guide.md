@@ -9,6 +9,7 @@ linksdm/
 ├── index.html        → home page structure
 ├── category.html     → "Browse by category" page — the full list for one category
 ├── new.html          → "New" page — everything added in the last 30 days
+├── leaderboard.html  → "Leaderboard" page — paid spots, ranked by amount, with the pay button
 ├── ai-prompts.html   → "AI Prompts" page — free Basic prompts + Detailed upsell buttons
 ├── submit.html       → "Submit" page — public form for link suggestions
 ├── thank-you.html    → confirmation page shown after a link submission
@@ -122,24 +123,35 @@ localStorage.removeItem("linksdm_hidden_links");
 
 then refresh the page.
 
-## 6. Featured placements (paid)
+## 6. Promoted placements (paid, pay what you want)
 
-A "Featured" strip sits at the very top of the homepage, above "Latest." It only shows when at least one link is currently marked as featured — otherwise it stays completely hidden, so there's never an empty bar on the page.
+Anyone can pay what they want (minimum $5 USD) to be listed for 30 days. Links are ranked by how much they paid, highest first, and each one shows its amount. They appear in two places:
 
-**How to feature a link once someone pays:**
+- **The homepage "Promoted" box**, beside "Latest," shows the top 10. Its **Get promoted** button opens the leaderboard page.
+- **The Leaderboard page** (`leaderboard.html`) shows everyone, plus the rules and the pay button.
 
-1. In `data.js`, find that link's existing block (don't create a duplicate one — featuring reuses the link's current entry).
-2. Add two fields to it:
+**The pay button** in `leaderboard.html` (look for the `PAY BUTTON` comment) opens your Stripe Payment Link: https://buy.stripe.com/3cIdRafdWcY2eiY09J9R600. If you ever make a new link, that's the only place to change it.
+
+**Stripe setup (in the "Links DM" account):** one Payment Link of the type **Customers choose what to pay**, in USD, minimum $5, with custom fields for Website URL, Link name, and a short description. No tax (not GST registered).
+
+**When someone pays:**
+
+1. In `data.js`, find that link's existing block, or add a new block if the site isn't listed yet. Don't create a duplicate.
+2. Add these fields:
    ```js
-   featured: true,
-   featuredUntil: "2026-12-20"
+   promoted: true,
+   promotedAmount: 40,          // what they paid, in USD
+   promotedOn: "2026-12-16",    // the day they paid (breaks ties)
+   promotedUntil: "2027-01-15"  // last day it shows
    ```
-   `featuredUntil` is the last day it should appear in the Featured strip, based on which tier they paid for (see pricing below). The site checks this date on every page load and on every build — once it passes, the link disappears from Featured automatically and goes back to showing only in its normal category column. You never have to remember to remove it.
-3. Save, run the pre-render step if you're testing locally (`node build/prerender.js`), and push like any other `data.js` change.
+   Set `promotedUntil` to 30 days after the day you put it live. Once it passes, the link drops out of Promoted automatically on the next page load and build, and goes back to showing only in its category column.
+3. Save, run `node build/prerender.js` if you're testing locally, and push.
 
-**Keeping it accurate without manual work:** `netlify/functions/daily-rebuild.js` is a Netlify Scheduled Function that triggers a fresh deploy once a day (7:00 UTC), which re-runs the pre-render step and drops any placement whose `featuredUntil` has passed. This only works once the site is live on Netlify with this folder deployed — it needs nothing else set up.
+**If you turn a link down**, refund the payment in Stripe. The leaderboard page promises a full refund.
 
-**Taking payment:** the simplest setup is a Stripe Payment Link per pricing tier (3 days / 1 week / 1 month), with no code required on your end. Link to them from `submit.html` (or wherever you want the "Get Featured" call-to-action to live). When someone pays, Stripe emails you the confirmation — that's your cue to do step 1 above, picking `featuredUntil` based on which tier they bought. Set your own prices in the Stripe dashboard; nothing here assumes a specific amount.
+**Paid links are labelled for Google.** Any link with `promoted: true` gets `rel="sponsored"` automatically. Leave `promoted: true` in place after it expires, so the link stays labelled in its category.
+
+**Daily rebuild:** `netlify/functions/daily-rebuild.js` runs once a day (7:00 UTC). Visitors never see expired spots, because the page checks the date as it loads.
 
 ## 7. The hero section
 

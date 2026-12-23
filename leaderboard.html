@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leaderboard — LinksDM</title>
+<meta name="description" content="See who's on the LinksDM leaderboard, or put your own link on it. Pay what you want from $5 USD. Highest amount ranks first.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.linksdm.com/leaderboard">
+<link rel="canonical" href="https://www.linksdm.com/leaderboard">
+<meta property="og:title" content="Leaderboard — LinksDM">
+<meta property="og:description" content="See who's on the LinksDM leaderboard, or put your own link on it. Pay what you want from $5 USD. Highest amount ranks first.">
+<meta property="og:image" content="https://www.linksdm.com/assets/og-image.png">
+<meta property="og:site_name" content="LinksDM">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Leaderboard — LinksDM">
+<meta name="twitter:description" content="See who's on the LinksDM leaderboard, or put your own link on it. Pay what you want from $5 USD. Highest amount ranks first.">
+<meta name="twitter:image" content="https://www.linksdm.com/assets/og-image.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-bar">
+    <div class="brand-block">
+      <img src="assets/logo.png" alt="LinksDM" class="site-logo">
+    </div>
+    <div class="header-inner">
+      <nav class="site-nav">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/new" class="nav-link">New</a>
+        <a href="/leaderboard" class="nav-link active">Leaderboard</a>
+        <a href="/ai-prompts" class="nav-link">AI Prompts</a>
+        <a href="/submit" class="nav-link">Submit</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main class="page-main leaderboard-page">
+  <h1 class="page-title">Leaderboard</h1>
+  <p class="page-subtitle">Paid spots, ranked by amount. Pay what you want from $5 USD, and the highest amount takes #1.</p>
+
+  <div class="leaderboard-layout">
+    <section class="link-column leaderboard-board" aria-label="Current leaderboard">
+      <div class="row-list" id="leaderboardList"><!--PRERENDER:leaderboardList:START--><!--PRERENDER:leaderboardList:END--></div>
+      <p class="leaderboard-empty">The board is empty, so any amount from $5 takes #1.</p>
+    </section>
+
+    <aside class="link-column leaderboard-join">
+      <h2 class="col-heading">Get on the board</h2>
+      <p class="promo-cta-text" id="promoCtaText"><!--PRERENDER:promoCtaText:START-->No promoted links yet. Claim the #1 spot from $5.<!--PRERENDER:promoCtaText:END--></p>
+      <!-- PAY BUTTON: this href is the only place the Stripe Payment Link goes. -->
+      <a class="promo-cta-btn" href="https://buy.stripe.com/3cIdRafdWcY2eiY09J9R600">Pay and add my link <span class="arrow">→</span></a>
+      <ul class="leaderboard-rules">
+        <li>Your link stays up for 30 days from the day it goes live, here and on the homepage while it's in the top 10.</li>
+        <li>Someone who pays more moves above you. If you're tied, whoever paid first ranks higher.</li>
+        <li>I check every link before it goes live. If I can't list yours, you get a full refund.</li>
+        <li>Prices are in US dollars, paid once by card through Stripe.</li>
+      </ul>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand-col">
+      <div class="footer-logo"><span class="dot"></span>LinksDM</div>
+      <p class="footer-brand">A curated, searchable collection of the web's best tools, plus a free library of AI prompts.</p>
+      <form class="subscribe-form" id="subscribeForm" novalidate>
+        <label for="subscribeEmail" class="subscribe-label">Get new links by email</label>
+        <div class="subscribe-row">
+          <input type="email" id="subscribeEmail" name="email" placeholder="you@email.com" required autocomplete="email">
+          <button type="submit" class="subscribe-btn">Subscribe</button>
+        </div>
+        <p class="subscribe-msg" id="subscribeMsg" hidden></p>
+      </form>
+    </div>
+    <div class="footer-col">
+      <h5>Explore</h5>
+      <nav class="footer-nav">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/new" class="nav-link">New Links</a>
+        <a href="/leaderboard" class="nav-link active">Leaderboard</a>
+        <a href="/ai-prompts" class="nav-link">AI Prompts</a>
+        <a href="/" class="nav-link">Browse by Category</a>
+      </nav>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <nav class="footer-nav">
+        <a href="/submit" class="nav-link">Submit a Link</a>
+        <a href="/contact" class="nav-link">Contact Us</a>
+        <a href="/privacy-policy" class="nav-link">Privacy Policy</a>
+      </nav>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-status"><span class="status-light"></span><span id="footerLinkCount"><!--PRERENDER:footerLinkCount:START-->103 links. Updated weekly<!--PRERENDER:footerLinkCount:END--></span></span>
+    <span>&copy; 2026 LinksDM. All rights reserved.</span>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="script.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f2633c5ce54644dc9b0a69ea47cebe9f"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

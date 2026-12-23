@@ -316,49 +316,130 @@ a { color: inherit; text-decoration: none; }
   padding: 40px 32px 80px;
 }
 
-/* Featured + Latest — two columns side by side, styled as the same
-   .link-column boxes the category sections use. */
+/* Promoted + Latest -- two boxes side by side above the categories,
+   styled as the same .link-column box the category sections use. */
 .top-columns {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 28px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 25px;
   align-items: start;
   margin-bottom: 28px;
 }
 
 @media (max-width: 760px) {
-  .top-columns {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
+  .top-columns { grid-template-columns: minmax(0, 1fr); }
 }
 
-.latest-section,
-.featured-section {
-  min-width: 0;
+/* No delete button on paid rows, so the amount sits at the box edge. */
+.link-row:has(.promo-amount) .row-delete { display: none; }
+
+/* Leaderboard page */
+.leaderboard-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: 25px;
+  align-items: start;
 }
 
-/* Featured section — paid placements. Hides itself automatically
-   whenever there are no active (unexpired) featured links, so it never
-   shows an empty column to visitors. On mobile (single-column layout)
-   this also means "Latest" moves up to take its place when nothing is
-   featured. */
-.featured-section:not(:has(.link-row)) {
+@media (max-width: 760px) {
+  .leaderboard-layout { grid-template-columns: minmax(0, 1fr); }
+  .leaderboard-join { order: -1; }
+}
+
+.leaderboard-empty {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.leaderboard-board .row-list:empty,
+.leaderboard-board .row-list:not(:empty) + .leaderboard-empty { display: none; }
+
+.leaderboard-join .promo-cta-text { margin-bottom: 16px; }
+
+.leaderboard-rules {
+  margin: 20px 0 0;
+  padding: 16px 0 0 16px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+.leaderboard-rules li + li { margin-top: 8px; }
+
+.promo-rank {
+  flex-shrink: 0;
+  min-width: 16px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 24px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}
+
+/* Promoted section -- paid, pay-what-you-want placements ranked by
+   amount. Always shown (even when empty) so the "Get promoted" button
+   is there for the first buyer. */
+.promoted-section .row-list:empty {
   display: none;
 }
 
-.featured-badge {
-  display: inline-block;
-  margin: 0 0 4px;
-  padding: 1px 6px;
+.promo-amount {
+  flex-shrink: 0;
+  margin-left: auto;
+  align-self: flex-start;
+  padding: 2px 8px;
   border-radius: 999px;
   background: var(--accent);
   color: #fff;
-  font-size: 9px;
-  font-weight: 600;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
+
+.promo-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.promoted-section .row-list:empty + .promo-cta {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
+.promo-cta-text {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.5;
+  flex: 1 1 200px;
+}
+
+.promo-cta-btn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: opacity .12s;
+}
+
+.promo-cta-btn:hover { opacity: 0.88; }
 
 /* Category pill nav */
 .category-nav {
@@ -1373,7 +1454,8 @@ a { color: inherit; text-decoration: none; }
   .prompt-request { flex-direction: column; align-items: flex-start; }
   .prompt-request-btn { width: 100%; }
   .site-header { padding: 14px 12px 0; }
-  .header-bar { gap: 10px; }
+  .header-bar { flex-direction: column; align-items: stretch; gap: 10px; }
+  .brand-block { padding-left: 8px; }
   .header-inner {
     flex-direction: column;
     align-items: stretch;
@@ -1383,8 +1465,8 @@ a { color: inherit; text-decoration: none; }
     gap: 6px;
   }
   .site-logo { height: 16px; }
-  .site-nav { gap: 1px; justify-content: space-between; }
-  .nav-link { padding: 7px 8px; text-align: center; }
+  .site-nav { gap: 1px; justify-content: space-between; flex-wrap: wrap; }
+  .nav-link { padding: 7px 6px; text-align: center; }
   .search-wrap { width: 100%; }
   .page-main { padding: 32px 20px 64px; }
   .columns-grid { gap: 0; }

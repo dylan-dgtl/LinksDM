@@ -4,7 +4,8 @@
 // ============================================================
 
 const ROW_LIMIT = 8; // rows shown per category before "See all"
-const LATEST_LIMIT = 10; // links shown in the Latest strip
+const LATEST_LIMIT = 5; // links in the homepage "Latest" box (keep in sync: script.js / build/prerender.js)
+const PROMOTED_HOME_LIMIT = 10; // links in the homepage "Promoted" box (same)
 
 // Fixed display order for the "Browse by category" pill nav and the "All
 // links" page. Categories not listed here (e.g. a brand new one just added
@@ -136,6 +137,12 @@ function tryNextFavicon(imgEl, domain, nextIndex) {
   imgEl.src = sources[nextIndex];
 }
 
+// Links someone paid to promote are marked rel="sponsored" everywhere they
+// appear, which is how Google asks for paid links to be labelled.
+function relFor(link) {
+  return link.promoted ? "sponsored noopener noreferrer" : "noopener noreferrer";
+}
+
 function rowHtml(link, isExtra, opts) {
   opts = opts || {};
   // Use a manually set logo if one is provided in data.js. Otherwise,
@@ -165,14 +172,15 @@ function rowHtml(link, isExtra, opts) {
       <a class="row-link"
          href="${escapeHtml(withSource(link.url))}"
          target="_blank"
-         rel="noopener noreferrer">
+         rel="${relFor(link)}">
+        ${opts.rank ? `<span class="promo-rank">${opts.rank}</span>` : ""}
         <span class="row-logo">${logo}</span>
         <span class="row-text">
           <span class="row-title">${escapeHtml(link.title)}</span>
-          ${opts.featured ? `<span class="featured-badge">Featured</span>` : ""}
           <p class="row-desc">${escapeHtml(link.description || "")}</p>
           ${dateHtml}
         </span>
+        ${opts.promotedAmount != null ? `<span class="promo-amount">${escapeHtml(formatAmount(opts.promotedAmount))}</span>` : ""}
       </a>
       <button type="button"
               class="row-delete"
@@ -211,7 +219,7 @@ function newTableRowHtml(link) {
     <a class="new-row"
        href="${escapeHtml(withSource(link.url))}"
        target="_blank"
-       rel="noopener noreferrer"
+       rel="${relFor(link)}"
        data-title="${escapeHtml((link.title || "").toLowerCase())}"
        data-desc="${escapeHtml((link.description || "").toLowerCase())}">
       <span class="new-col new-col-site">
@@ -225,35 +233,65 @@ function newTableRowHtml(link) {
   `;
 }
 
-// Latest + Featured rows use the same row markup as every category
-// column, so the two top sections look like the rest of the page.
-function latestCardHtml(link, opts) {
-  return rowHtml(link, false, { featured: !!(opts && opts.featured) });
+// Promoted rows use the same row markup as every category column.
+function promotedRowHtml(link, opts) {
+  return rowHtml(link, false, opts);
 }
 
-function renderLatestStrip(items) {
-  const strip = document.getElementById("latestStrip");
-  if (!strip) return;
-  strip.innerHTML = items.map((link) => latestCardHtml(link)).join("");
-}
+// Paid "Promoted" placements (pay what you want, $5 minimum). A link only
+// shows here while `promoted` is true AND today is on or before
+// `promotedUntil` -- once that date passes it drops out automatically on
+// the next render/build. Ranked by `promotedAmount`, highest first; on a
+// tie, whoever paid first (`promotedOn`, else `dateAdded`) ranks higher.
+const PROMOTE_MIN = 5; // keep in sync with script.js / build/prerender.js
 
-// Paid "Featured" placements. A link only shows here while `featured` is
-// true AND today is on or before `featuredUntil` — once that date passes
-// it drops out automatically on the next render, no manual cleanup
-// needed. The section itself hides via CSS when this list is empty.
-function isActiveFeature(link) {
-  if (!link.featured || !link.featuredUntil) return false;
-  const until = new Date(link.featuredUntil + "T23:59:59");
+function isActivePromotion(link) {
+  if (!link.promoted || !link.promotedUntil) return false;
+  const until = new Date(link.promotedUntil + "T23:59:59");
   return until >= new Date();
 }
 
-function renderFeaturedStrip(allLinks) {
-  const strip = document.getElementById("featuredStrip");
-  if (!strip) return;
-  const featured = allLinks
-    .filter(isActiveFeature)
-    .sort((a, b) => new Date(b.dateAdded) - new Date(a.dateAdded));
-  strip.innerHTML = featured.map((link) => latestCardHtml(link, { featured: true })).join("");
+function getPromotedLinks(allLinks) {
+  const paidOn = (l) => new Date(l.promotedOn || l.dateAdded || 0);
+  return allLinks
+    .filter(isActivePromotion)
+    .sort((a, b) => (Number(b.promotedAmount) || 0) - (Number(a.promotedAmount) || 0) || paidOn(a) - paidOn(b));
+}
+
+function formatAmount(n) {
+  n = Number(n) || 0;
+  return "$" + (Number.isInteger(n) ? n : n.toFixed(2));
+}
+
+// `limit` caps the homepage box; the /leaderboard page shows everyone.
+function promotedListHtml(allLinks, limit) {
+  return getPromotedLinks(allLinks)
+    .slice(0, limit || undefined)
+    .map((link, i) => promotedRowHtml(link, { promotedAmount: Number(link.promotedAmount) || 0, rank: i + 1 }))
+    .join("");
+}
+
+function latestListHtml(allLinks) {
+  return [...allLinks]
+    .sort((a, b) => new Date(b.dateAdded) - new Date(a.dateAdded))
+    .slice(0, LATEST_LIMIT)
+    .map((link) => rowHtml(link, false))
+    .join("");
+}
+
+function promoCtaText(allLinks) {
+  const top = getPromotedLinks(allLinks)[0];
+  if (!top) return `No promoted links yet. Claim the #1 spot from ${formatAmount(PROMOTE_MIN)}.`;
+  return `The top spot is ${formatAmount(top.promotedAmount)}. Pay more to take #1, or join from ${formatAmount(PROMOTE_MIN)}.`;
+}
+
+function renderPromotedStrip(allLinks) {
+  const strip = document.getElementById("promotedStrip");
+  if (strip) strip.innerHTML = promotedListHtml(allLinks, PROMOTED_HOME_LIMIT);
+  const board = document.getElementById("leaderboardList");
+  if (board) board.innerHTML = promotedListHtml(allLinks);
+  const cta = document.getElementById("promoCtaText");
+  if (cta) cta.textContent = promoCtaText(allLinks);
 }
 
 function columnHtml(id, heading, items, opts) {
@@ -521,14 +559,11 @@ function pinCategoryToColumnStart(colEntries, catToMove, colIndex) {
 function renderColumns() {
   const grid = document.getElementById("columnsGrid");
   const allLinks = getAllLinks();
-  const latest = [...allLinks]
-    .sort((a, b) => new Date(b.dateAdded) - new Date(a.dateAdded))
-    .slice(0, LATEST_LIMIT);
-
   const categories = getCategories();
 
-  renderLatestStrip(latest);
-  renderFeaturedStrip(allLinks);
+  renderPromotedStrip(allLinks);
+  const latest = document.getElementById("latestStrip");
+  if (latest) latest.innerHTML = latestListHtml(allLinks);
   renderCategoryNav();
 
   const colCount = getColumnCount();
@@ -762,6 +797,9 @@ function refreshView() {
   if (document.getElementById("newLinksList")) {
     renderNewLinksPage();
   }
+  if (document.getElementById("leaderboardList")) {
+    renderPromotedStrip(getAllLinks());
+  }
   if (document.getElementById("categoryContent")) {
     renderCategoryPage();
   }
@@ -772,8 +810,8 @@ function applySearch(term) {
   const columns = document.querySelectorAll(".link-column:not(.top-column)");
   let totalMatches = 0;
 
-  // Latest/Featured repeat links that also appear in their categories, so
-  // they're hidden while searching rather than counted twice.
+  // Promoted and Latest repeat links that also appear in their categories,
+  // so they're hidden while searching rather than counted twice.
   document.querySelectorAll(".top-column").forEach(sec => (sec.hidden = !!t));
 
   columns.forEach(col => {
@@ -832,6 +870,10 @@ if (document.getElementById("columnsGrid")) {
 
 if (document.getElementById("newLinksList")) {
   renderNewLinksPage();
+}
+
+if (document.getElementById("leaderboardList")) {
+  renderPromotedStrip(getAllLinks());
 }
 
 if (document.getElementById("categoryContent")) {
