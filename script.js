@@ -182,6 +182,7 @@ function rowHtml(link, isExtra, opts) {
           ${dateHtml}
         </span>
         ${opts.promotedAmount != null ? `<span class="promo-amount">${escapeHtml(formatAmount(opts.promotedAmount))}</span>` : ""}
+        ${opts.house ? `<span class="promo-amount promo-house">Our site</span>` : ""}
       </a>
       <button type="button"
               class="row-delete"
@@ -272,6 +273,18 @@ function promotedListHtml(allLinks, limit) {
     .join("");
 }
 
+// Links with `housePick: true` are the site owner's own. They show in the
+// homepage Featured box below every paid link, labelled "Our site" instead of
+// a price, and never appear on /leaderboard, which lists paid spots only.
+function featuredHomeHtml(allLinks, limit) {
+  const room = Math.max(0, limit - getPromotedLinks(allLinks).length);
+  return promotedListHtml(allLinks, limit) + allLinks
+    .filter((link) => link.housePick && !isActivePromotion(link))
+    .slice(0, room)
+    .map((link) => promotedRowHtml(link, { house: true }))
+    .join("");
+}
+
 function latestListHtml(allLinks) {
   return [...allLinks]
     .sort((a, b) => new Date(b.dateAdded) - new Date(a.dateAdded))
@@ -282,20 +295,20 @@ function latestListHtml(allLinks) {
 
 function promoCtaText(allLinks) {
   const top = getPromotedLinks(allLinks)[0];
-  if (!top) return `No featured links yet. Claim the #1 spot from ${formatAmount(PROMOTE_MIN)}.`;
+  if (!top) return `No paid spots yet. Claim #1 from ${formatAmount(PROMOTE_MIN)}.`;
   return `The top spot is ${formatAmount(top.promotedAmount)}. Pay more to take #1, or join from ${formatAmount(PROMOTE_MIN)}.`;
 }
 
 // Homepage version: no "from $5", because the button beside it says that.
 function promoHomeText(allLinks) {
   const top = getPromotedLinks(allLinks)[0];
-  if (!top) return "No featured links yet. The #1 spot is open.";
+  if (!top) return "No paid spots yet. #1 is open.";
   return `The top spot is ${formatAmount(top.promotedAmount)}. Pay more to take #1.`;
 }
 
 function renderPromotedStrip(allLinks) {
   const strip = document.getElementById("promotedStrip");
-  if (strip) strip.innerHTML = promotedListHtml(allLinks, PROMOTED_HOME_LIMIT);
+  if (strip) strip.innerHTML = featuredHomeHtml(allLinks, PROMOTED_HOME_LIMIT);
   const board = document.getElementById("leaderboardList");
   if (board) board.innerHTML = promotedListHtml(allLinks);
   const cta = document.getElementById("promoCtaText");

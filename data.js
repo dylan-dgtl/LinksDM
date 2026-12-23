@@ -60,6 +60,11 @@
 //     promotedAmount: 40,
 //     promotedOn: "2026-12-16",
 //     promotedUntil: "2027-01-15"
+//
+//   housePick      -- OPTIONAL. Set to true on your OWN sites to show them
+//                     in the homepage Featured box without a price. They sit
+//                     below every paid link, say "Our site", and don't
+//                     appear on the leaderboard. No end date.
 // ============================================================
 
 const LINKS = [
@@ -555,7 +560,8 @@ const LINKS = [
     description: "All-in-one SEO toolset covering keyword research, site audits, Google and Google Maps rankings, plus whether AI assistants recommend your business.",
     category: "SEO Analytics",
     dateAdded: "2026-10-30",
-    logo: ""
+    logo: "",
+    housePick: true
   },
 
   // ---------- Icons & Stock Photos ----------

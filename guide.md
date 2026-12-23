@@ -149,6 +149,8 @@ Anyone can pay what they want (minimum $5 USD) to be listed for 30 days. Links a
 
 **If you turn a link down**, refund the payment in Stripe. The leaderboard page promises a full refund.
 
+**Featuring your own site.** Add `housePick: true` to its entry instead of the `promoted` fields. It shows on the homepage below every paid link, labelled "Our site", with no price, and stays off the leaderboard.
+
 **Paid links are labelled for Google.** Any link with `promoted: true` gets `rel="sponsored"` automatically. Leave `promoted: true` in place after it expires, so the link stays labelled in its category.
 
 **Daily rebuild:** `netlify/functions/daily-rebuild.js` runs once a day (7:00 UTC). Visitors never see expired spots, because the page checks the date as it loads.
