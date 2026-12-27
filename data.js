@@ -176,14 +176,6 @@ const LINKS = [
     logo: ""
   },
   {
-    title: "Jobbit",
-    url: "https://jobbit.uk",
-    description: "AI workspace where you describe an app, website or repeating task and agents build it.",
-    category: "AI Tools",
-    dateAdded: "2026-12-27",
-    logo: ""
-  },
-  {
     title: "Goxee",
     url: "https://www.goxeedealer.com/",
     description: "AI voice agent, CRM and inventory tools for car dealerships.",
@@ -876,14 +868,6 @@ const LINKS = [
     category: "Learning",
     dateAdded: "2026-08-31",
     logo: "/assets/favicons/uxcel.png"
-  },
-  {
-    title: "EQ Ear Training",
-    url: "https://theaudiostuff.com/tools/ear-training/",
-    description: "Free browser ear-training game for learning to identify EQ frequencies by ear.",
-    category: "Learning",
-    dateAdded: "2026-12-27",
-    logo: ""
   },
 
   // ---------- Wallpapers ----------
