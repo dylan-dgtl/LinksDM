@@ -151,6 +151,54 @@ const LINKS = [
     dateAdded: "2026-08-31",
     logo: "/assets/favicons/supahero.png"
   },
+  {
+    title: "Vismora",
+    url: "https://vismora.org/",
+    description: "AI photo editor that enhances, upscales and restores photos and generates headshots.",
+    category: "AI Tools",
+    dateAdded: "2026-12-27",
+    logo: ""
+  },
+  {
+    title: "Coda One",
+    url: "https://www.codaone.ai/",
+    description: "AI writing tools: a free AI detector, humanizer, rewriter and grammar checker.",
+    category: "AI Tools",
+    dateAdded: "2026-12-27",
+    logo: ""
+  },
+  {
+    title: "Floowed",
+    url: "https://www.floowed.com",
+    description: "Operations platform that coordinates AI agents across multi-step business workflows.",
+    category: "AI Tools",
+    dateAdded: "2026-12-27",
+    logo: ""
+  },
+  {
+    title: "Jobbit",
+    url: "https://jobbit.uk",
+    description: "AI workspace where you describe an app, website or repeating task and agents build it.",
+    category: "AI Tools",
+    dateAdded: "2026-12-27",
+    logo: ""
+  },
+  {
+    title: "Goxee",
+    url: "https://www.goxeedealer.com/",
+    description: "AI voice agent, CRM and inventory tools for car dealerships.",
+    category: "AI Tools",
+    dateAdded: "2026-12-27",
+    logo: ""
+  },
+  {
+    title: "Infyva",
+    url: "https://infyva.ai",
+    description: "AI interviewer that runs structured first-round voice interviews and scores each answer.",
+    category: "AI Tools",
+    dateAdded: "2026-12-27",
+    logo: ""
+  },
 
   // ---------- Design Inspiration ----------
   {
@@ -249,6 +297,14 @@ const LINKS = [
     dateAdded: "2026-09-09",
     logo: ""
   },
+  {
+    title: "Pik",
+    url: "https://actnow.dev/pik",
+    description: "Menu bar colour picker for Mac that copies any on-screen colour as CSS, Swift or other formats.",
+    category: "Design Inspiration",
+    dateAdded: "2026-12-27",
+    logo: ""
+  },
 
   // ---------- AI Design ----------
   {
@@ -331,6 +387,22 @@ const LINKS = [
     dateAdded: "2026-08-25",
     logo: "/assets/favicons/ui-ux-pro-max.svg"
   },
+  {
+    title: "PixZoo",
+    url: "https://pixzoo.ai/en/mcp/",
+    description: "AI image and video generation workspace with an MCP server for Claude Code, Codex and Cursor.",
+    category: "AI Design",
+    dateAdded: "2026-12-27",
+    logo: ""
+  },
+  {
+    title: "Modelfy 3D",
+    url: "https://modelfy.art/",
+    description: "Generates 3D models from a single image or a text prompt.",
+    category: "AI Design",
+    dateAdded: "2026-12-27",
+    logo: ""
+  },
 
   // ---------- Website Platforms ----------
   {
@@ -379,6 +451,14 @@ const LINKS = [
     description: "Widely used CMS and website platform with extensive plugin and theme support.",
     category: "Website Platforms",
     dateAdded: "2026-08-23",
+    logo: ""
+  },
+  {
+    title: "ReUI",
+    url: "https://reui.io/",
+    description: "Free shadcn/ui components, blocks, icons and templates for React and Tailwind CSS.",
+    category: "Website Platforms",
+    dateAdded: "2026-12-27",
     logo: ""
   },
 
@@ -707,6 +787,22 @@ const LINKS = [
     dateAdded: "2026-06-20",
     logo: ""
   },
+  {
+    title: "AgentOS",
+    url: "https://tryagentos.net/",
+    description: "Connects a team's tools and knowledge once so every AI assistant answers from the same source.",
+    category: "Productivity & Business",
+    dateAdded: "2026-12-27",
+    logo: ""
+  },
+  {
+    title: "Novastart",
+    url: "https://novastart.com/",
+    description: "Infinite canvas workspace for apps, files, team collaboration and AI agents.",
+    category: "Productivity & Business",
+    dateAdded: "2026-12-27",
+    logo: ""
+  },
 
   // ---------- Learning ----------
   {
@@ -781,6 +877,14 @@ const LINKS = [
     dateAdded: "2026-08-31",
     logo: "/assets/favicons/uxcel.png"
   },
+  {
+    title: "EQ Ear Training",
+    url: "https://theaudiostuff.com/tools/ear-training/",
+    description: "Free browser ear-training game for learning to identify EQ frequencies by ear.",
+    category: "Learning",
+    dateAdded: "2026-12-27",
+    logo: ""
+  },
 
   // ---------- Wallpapers ----------
   {
@@ -853,6 +957,22 @@ const LINKS = [
     dateAdded: "2026-11-02",
     logo: ""
   },
+  {
+    title: "ImgToVideoAI",
+    url: "https://imgtovideoai.net",
+    description: "Turns a photo and a motion prompt into a short AI-generated video.",
+    category: "AI Video Generation",
+    dateAdded: "2026-12-27",
+    logo: ""
+  },
+  {
+    title: "Text to Video",
+    url: "https://texttovideo.com",
+    description: "Browser-based AI generator that turns text prompts and images into video.",
+    category: "AI Video Generation",
+    dateAdded: "2026-12-27",
+    logo: ""
+  },
 
   // ---- Marketing (grouped into subcategories on category.html) ----
   {
@@ -889,6 +1009,15 @@ const LINKS = [
     category: "Marketing",
     subcategory: "Email Marketing",
     dateAdded: "2026-09-10",
+    logo: ""
+  },
+  {
+    title: "Emailwish",
+    url: "https://emailwish.com",
+    description: "Email automation, popups, reviews and chat for Shopify and WooCommerce stores.",
+    category: "Marketing",
+    subcategory: "Email Marketing",
+    dateAdded: "2026-12-27",
     logo: ""
   },
   {
