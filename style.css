@@ -444,6 +444,29 @@ a { color: inherit; text-decoration: none; }
 
 .promo-cta-btn:hover { opacity: 0.88; }
 
+/* Homepage Featured box: full-width, larger button in a muted slate */
+.promoted-section .promo-cta-btn {
+  flex: 1 1 100%;
+  justify-content: center;
+  padding: 11px 18px;
+  background: #465a75;
+  font-size: 17px;
+  text-align: center;
+}
+
+/* Step the text down on phones so it stays on one line */
+@media (max-width: 480px) {
+  .promoted-section .promo-cta-btn { padding: 10px 8px; }
+}
+
+@media (max-width: 409px) {
+  .promoted-section .promo-cta-btn { font-size: 15px; }
+}
+
+@media (max-width: 374px) {
+  .promoted-section .promo-cta-btn { font-size: 14px; text-wrap: balance; }
+}
+
 /* Category pill nav */
 .category-nav {
   display: flex;
