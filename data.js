@@ -191,6 +191,22 @@ const LINKS = [
     dateAdded: "2026-12-27",
     logo: ""
   },
+  {
+    title: "Orkas",
+    url: "https://orkas.ai/",
+    description: "Open-source desktop AI workspace that assigns research and document tasks to a team of specialist agents by chat.",
+    category: "AI Tools",
+    dateAdded: "2026-12-28",
+    logo: ""
+  },
+  {
+    title: "OmniDoc",
+    url: "https://omnidoc.top/",
+    description: "AI document translator that keeps the original layout across PDF, Word, PowerPoint and other formats.",
+    category: "AI Tools",
+    dateAdded: "2026-12-28",
+    logo: ""
+  },
 
   // ---------- Design Inspiration ----------
   {
@@ -793,6 +809,14 @@ const LINKS = [
     description: "Infinite canvas workspace for apps, files, team collaboration and AI agents.",
     category: "Productivity & Business",
     dateAdded: "2026-12-27",
+    logo: ""
+  },
+  {
+    title: "Sophiie",
+    url: "https://www.sophiie.ai/",
+    description: "AI receptionist for trade and service businesses that answers calls, books jobs and sends quotes and invoices.",
+    category: "Productivity & Business",
+    dateAdded: "2026-12-28",
     logo: ""
   },
 
